@@ -149,13 +149,18 @@ pub struct Tray {
     signals: Arc<Signals>,
     hidden: bool,
     can_hide: bool,
+    /// Started at sign-in (`--minimized`): the window stays in the tray until the owner asks for
+    /// it, and the tray is kept for as long as that lasts even with close-to-tray off.
+    start_hidden: bool,
 }
 
 impl Tray {
     /// Called on the GUI thread after eframe has created its window and event loop.
-    pub fn new(ctx: &Context, can_hide: bool) -> Self {
+    pub fn new(ctx: &Context, can_hide: bool, start_hidden: bool) -> Self {
         let signals = Arc::new(Signals { pending: AtomicU8::new(0), online: AtomicBool::new(false), ctx: ctx.clone() });
-        Self { backend: None, signals, hidden: false, can_hide }
+        // Where the window can't be hidden, it is shown as usual instead of vanishing.
+        let start_hidden = start_hidden && can_hide;
+        Self { backend: None, signals, hidden: false, can_hide, start_hidden }
     }
 
     pub fn available(&self) -> bool {
@@ -170,12 +175,20 @@ impl Tray {
         ctx.send_viewport_cmd(ViewportCommand::Focus);
         ctx.request_repaint();
         self.hidden = false;
+        // A sign-in start that has been shown is an ordinary window from then on.
+        self.start_hidden = false;
     }
 
     /// After the app's logic: tray actions and existing requests to focus the window (a
     /// notification, another launch, an unsaved-work question) restore a hidden window too.
     pub fn pump(&mut self, ctx: &Context, app: &mut MailApp) {
-        self.configure(app.ui.close_to_tray, backend::Backend::start);
+        self.configure(app.ui.close_to_tray || self.start_hidden, backend::Backend::start);
+        // Windows and macOS make the tray before the first frame, so a start the tray couldn't
+        // take must bring the window (made without one) back at once.
+        #[cfg(any(target_os = "windows", target_os = "macos"))]
+        if self.start_hidden && !self.available() {
+            self.show(ctx);
+        }
         let unread = self.backend.is_some() && has_unread(&mut app.session);
         if let Some(backend) = &mut self.backend {
             backend.poll(unread);
@@ -193,8 +206,14 @@ impl Tray {
         if pending & QUIT != 0 {
             app.quit_requested = true;
         }
-        if pending & (SHOW | QUIT) != 0 || app.quit_requested || self.hidden && (focus || !self.available() || !app.ui.close_to_tray) {
+        if pending & (SHOW | QUIT) != 0
+            || app.quit_requested
+            || self.hidden && (focus || !self.available() || (!app.ui.close_to_tray && !self.start_hidden))
+        {
             self.show(ctx);
+        } else if self.start_hidden && self.available() && !self.hidden {
+            // Started at sign-in: the window stays in the tray until the owner asks for it.
+            hide(ctx);
         }
     }
 

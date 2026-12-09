@@ -135,7 +135,7 @@ fn badge_is_a_red_circle_in_the_top_left_and_does_not_change_the_rest_of_the_ico
 #[test]
 fn hidden_tray_updates_without_notifications_and_reopening_does_not_acknowledge_unread_mail() {
     let ctx = Context::default();
-    let mut tray = Tray::new(&ctx, true);
+    let mut tray = Tray::new(&ctx, true, false);
     tray.configure(true, |signals| {
         signals.online(true);
         backend::Backend::stand_in()
@@ -180,7 +180,7 @@ fn hidden_windows_remain_reachable_and_quit_keeps_using_the_apps_save_path() {
     for action in ["click", "quit", "trayLost", "optionOff", "notification", "idle"] {
         let ctx = Context::default();
         let signals = Arc::new(Signals { pending: AtomicU8::new(0), online: AtomicBool::new(true), ctx: ctx.clone() });
-        let mut tray = Tray { backend: Some(backend::Backend::stand_in()), signals, hidden: true, can_hide: true };
+        let mut tray = Tray { backend: Some(backend::Backend::stand_in()), signals, hidden: true, can_hide: true, start_hidden: false };
         let mut app = MailApp::new(mailcraft_engine::Session::new(mailcraft_model::Mailbox::default()), mailcraft_ui_egui::Services::default());
         app.ui.close_to_tray = true;
         match action {
@@ -205,6 +205,39 @@ fn hidden_windows_remain_reachable_and_quit_keeps_using_the_apps_save_path() {
     }
 }
 
+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly"))]
+#[test]
+fn a_sign_in_start_keeps_the_window_in_the_tray_until_it_is_asked_for() {
+    let ctx = Context::default();
+    let mut tray = Tray::new(&ctx, true, true);
+    tray.configure(true, |signals| {
+        signals.online(true);
+        backend::Backend::stand_in()
+    });
+    assert!(tray.start_hidden);
+    assert!(!tray.hidden, "the window is up until the tray is there to keep it");
+    let mut app = MailApp::new(mailcraft_engine::Session::new(mailcraft_model::Mailbox::default()), mailcraft_ui_egui::Services::default());
+    app.ui.close_to_tray = false;
+    let out = ctx.run_logic(&egui::RawInput::default(), |ctx| {
+        tray.pump(ctx, &mut app);
+        tray.after_frame(ctx);
+    });
+    let commands = out.viewport_commands.get(&egui::ViewportId::ROOT).cloned().unwrap_or_default();
+    assert!(commands.contains(&ViewportCommand::Visible(false)), "a sign-in start moves into the tray once it is there");
+    assert!(!commands.contains(&ViewportCommand::Visible(true)), "a sign-in start stays in the tray");
+    assert!(tray.hidden);
+    // The tray's Show brings it back; close-to-tray off applies to the next close again.
+    tray.signals.send(SHOW);
+    let out = ctx.run_logic(&egui::RawInput::default(), |ctx| {
+        tray.pump(ctx, &mut app);
+        tray.after_frame(ctx);
+    });
+    let commands = out.viewport_commands.get(&egui::ViewportId::ROOT).cloned().unwrap_or_default();
+    assert!(commands.contains(&ViewportCommand::Visible(true)));
+    assert!(!tray.start_hidden);
+    assert!(!tray.hidden);
+}
+
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 #[test]
 fn x11_is_only_probed_and_selected_when_the_option_is_on() {
@@ -217,7 +250,7 @@ fn x11_is_only_probed_and_selected_when_the_option_is_on() {
 #[test]
 fn tray_lifetime_follows_the_option_and_discards_old_callbacks() {
     let ctx = Context::default();
-    let mut tray = Tray::new(&ctx, true);
+    let mut tray = Tray::new(&ctx, true, false);
     assert!(tray.backend.is_none());
     tray.configure(false, |_| panic!("disabled must not start a tray"));
     tray.configure(true, |signals| {
@@ -241,7 +274,7 @@ fn tray_lifetime_follows_the_option_and_discards_old_callbacks() {
 #[test]
 fn appkit_hide_tracks_only_tray_closes_and_dock_unhide_ends_them() {
     let ctx = Context::default();
-    let mut tray = Tray::new(&ctx, true);
+    let mut tray = Tray::new(&ctx, true, false);
     // The app hidden through Cmd+H isn't a tray hide, even with the option off.
     tray.after_frame_with_visibility(&ctx, Some(true));
     assert!(!tray.hidden);

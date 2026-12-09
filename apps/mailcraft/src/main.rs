@@ -2,10 +2,12 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! MailCraft desktop app.
 //!
-//! Usage: `mailcraft [--control <port> [--control-agents-only]] [--sample] [--mailbox <file>] [files or mailto: links…]`
+//! Usage: `mailcraft [--control <port> [--control-agents-only]] [--sample] [--mailbox <file>] [--minimized] [files or mailto: links…]`
 //!
 //! The mailbox lives in `<settings>/mailbox.mailcraft` (or the file `--mailbox` names) and is saved
-//! as you go. `--sample` opens the sample mailbox instead and keeps nothing. On the command line
+//! as you go. `--sample` opens the sample mailbox instead and keeps nothing. `--minimized` starts
+//! with the window in the system tray, as the start-at-sign-in entry does (`launch_at_login`). On
+//! the command line
 //! a `mailto:` link starts a new message, a `.eml` file opens in a window of its own, a `.ics` or
 //! `.vcf` file is imported once the owner says so, and a `.mbox` file is imported
 //! (`MailApp::open_from_system`). A mailbox is open in one window only: started again, MailCraft
@@ -99,6 +101,9 @@ mod jmap_mail_flow;
 mod jmap_runner;
 mod key_holders;
 mod launch;
+mod launch_at_login;
+#[cfg(test)]
+mod launch_at_login_tests;
 #[cfg(test)]
 mod listed_twice_flow;
 mod logging;
@@ -772,7 +777,7 @@ impl winit::application::ApplicationHandler<eframe::UserEvent> for WithTokens<'_
 
 /// Run the window: on Linux and FreeBSD on an event loop of our own, so that the activation
 /// tokens reach `WithTokens`; elsewhere as eframe runs it.
-fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, close_to_tray: bool) -> eframe::Result {
+fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, tray_wanted: bool) -> eframe::Result {
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     {
         let _ = BROWSER.set(browser::Browser::new(std::sync::Arc::new(browser::Desktop)));
@@ -780,7 +785,7 @@ fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, c
         // winit 0.30's native Wayland set_visible is a no-op. X11 (including XWayland)
         // lets a close really hide the window, removing its taskbar button. Both backends
         // are already built; pure Wayland still runs, with close-to-tray unavailable.
-        if tray::prefer_x11(close_to_tray, tray::x11_reachable) {
+        if tray::prefer_x11(tray_wanted, tray::x11_reachable) {
             use winit::platform::x11::EventLoopBuilderExtX11;
             builder.with_x11();
         }
@@ -803,7 +808,7 @@ fn run_window(options: eframe::NativeOptions, creator: eframe::AppCreator<'_>, c
     }
     #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
     {
-        let _ = close_to_tray;
+        let _ = tray_wanted;
         eframe::run_native("MailCraft", options, creator)
     }
 }
@@ -1284,6 +1289,7 @@ fn services(
         gnome_accounts: Some(Box::new(move || background(&goa_ctx, "gnome account discovery", gnome_accounts::discover))),
         file_dialog: Some(file_dialog),
         spelling: Some(spelling::host()),
+        login_item: launch_at_login::service(),
         #[cfg(windows)]
         recent_attachments: Some(Box::new(|ctx| background(ctx, "recent attachments", recent_attachments::list))),
         // Mail arrives in pieces as the run goes (what was sent, then folder by folder), through a
@@ -1750,6 +1756,7 @@ fn main() -> eframe::Result {
     let mut sample = false;
     let mut mailbox_path: Option<PathBuf> = None;
     let mut after_update = false;
+    let mut minimized = false;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -1757,6 +1764,8 @@ fn main() -> eframe::Result {
             "--control-agents-only" => control_agents_only = true,
             "--sample" => sample = true,
             "--mailbox" => mailbox_path = args.next().map(PathBuf::from),
+            // The start-at-sign-in entry keeps the window in the tray (`launch_at_login`).
+            "--minimized" => minimized = true,
             // Started by the version this one replaced: it is let go first.
             self_update::AFTER_UPDATE => after_update = true,
             "--version" => {
@@ -1861,6 +1870,12 @@ fn main() -> eframe::Result {
     if let Some(icon) = app_icon() {
         options.viewport = options.viewport.with_icon(icon);
     }
+    // A sign-in start shows no window on the systems whose tray is made before the first frame
+    // (`launch_at_login`); elsewhere the window shows until the tray is up and `Tray` hides it.
+    #[cfg(any(target_os = "windows", target_os = "macos"))]
+    if minimized {
+        options.viewport = options.viewport.with_visible(false);
+    }
     // Under Wayland the window layer's clipboard can't see a picture or HTML (in the Flatpak it
     // has no clipboard of its own at all): the clipboard keys are handled by `mailcraft_ui_egui::paste_keys` (#1217).
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
@@ -1883,6 +1898,8 @@ fn main() -> eframe::Result {
     graphics::fit_limits_to_adapter(&mut options);
     let (prefs, settings_unread) = load_prefs();
     let close_to_tray = prefs.as_ref().is_some_and(|ui| ui.close_to_tray);
+    // The tray is wanted for a sign-in start too, since the window may not come back otherwise.
+    let tray_wanted = close_to_tray || minimized;
     let restored = prefs.as_ref().and_then(UiState::restored_window);
     if let Some(window) = restored {
         options.viewport = window.apply(options.viewport);
@@ -2058,14 +2075,14 @@ fn main() -> eframe::Result {
                 dialogs,
                 guard,
                 updates,
-                tray::Tray::new(&cc.egui_ctx, tray::can_hide(cc)),
+                tray::Tray::new(&cc.egui_ctx, tray::can_hide(cc), minimized),
                 #[cfg(target_os = "macos")]
                 apple_events.connect(&cc.egui_ctx),
                 #[cfg(target_os = "macos")]
                 menu_bar,
             )))
         }),
-        close_to_tray,
+        tray_wanted,
     )
 }
 

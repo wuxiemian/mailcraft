@@ -1,0 +1,1 @@
+- Start MailCraft when you sign in to this computer, from File › Options › General: a sign-in start waits in the system tray instead of opening a window.

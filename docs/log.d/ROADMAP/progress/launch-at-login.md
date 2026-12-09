@@ -1,0 +1,1 @@
+| 2026-12-09 | File › Options › General starts MailCraft when its owner signs in to the computer (the owner's Run key on Windows, a launch agent on macOS, an XDG autostart entry on Linux and the BSDs), and a sign-in start waits in the system tray until it is asked for |

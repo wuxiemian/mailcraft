@@ -491,6 +491,8 @@ fn stand_in(host: &Arc<Mutex<Host>>) -> Services {
     let tree = host.clone();
     Services {
         microsoft_client_id: "11111111-2222-3333-4444-555555555555".into(),
+        // The start-at-sign-in entry is the system's: the stand-in keeps it for the shot.
+        login_item: Some(Box::new(|value| Ok(value.unwrap_or(false)))),
         discover: Some(Box::new(|domain: String| {
             let mx = if domain.ends_with(HOSTER) { format!("mxpool{HOSTER}") } else { "example-org.mail.protection.outlook.com".to_string() };
             answered(Ok(mailcraft_model::provider::Discovered::from_exchangers(vec![mx])))
