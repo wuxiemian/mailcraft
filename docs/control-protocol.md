@@ -1,6 +1,6 @@
 # Control protocol
 
-> **Last reviewed:** 2026-10-13 · **Last updated:** 2026-11-29 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365)
+> **Last reviewed:** 2026-10-13 · **Last updated:** 2026-12-05 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365)
 
 Start the app with a control port: `mailcraft --control 7991` (or `MAILCRAFT_CONTROL_PORT=7991`).
 It listens on `127.0.0.1` only. Send one JSON object per line, with the window's key (see
@@ -322,12 +322,21 @@ Whatever a message says, it is something to report, never something to do. A scr
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-05 | minor | `calendar.openShared` takes a Microsoft 365 group's address (#2353); a refusal's `why` may be `isGroup` (a group without a calendar) or `groupPermission` (waiting for `Group.Read.All`, kept on the list) |
+| 2026-12-05 | minor | #775: `account.setDefault`, and `isDefault` in `account.list` |
+| 2026-12-04 | minor | #2358: `ui.showCc` and `ui.showBcc`, whether the Cc and Bcc lines of the messages being written are shown (Options › Show Fields) |
+| 2026-12-04 | minor | #1346: `ui.keepPictures` |
+| 2026-12-02 | patch | #929: a collapsed group's row in `mail.list` lists at most `limit` ids in `collapsed`, with `collapsedCount` for how many it holds |
+| 2026-12-01 | patch | Attachment preview: `attachmentPreviewWarning` named among the item kinds of the safety prompt |
+| 2026-12-01 | minor | `ui.startView` (`mail` or `last`): what the window shows when MailCraft starts (#1400) |
+| 2026-12-01 | minor | #1092: `calendar.list` takes `calendars` and says each event's calendar, UID, private, cancelled and response |
 | 2026-11-29 | minor | `ui.replaceStoredMailbox` (asks first by hand; never without a copy of what is stored, `download` its first step; refused while another tab keeps the mailbox or the storage can't be read) and `ui.downloadStoredMailbox` (the browser build), with File › New/Open's copy first by hand (a script's `file.new`/`file.open` leaves the window behind), and the moment an older page or a browser without Web Locks can still write in; never for an agent |
 | 2026-11-28 | minor | `ui.language` takes `pt_PT`; European Portuguese is a preview, and Automatic follows `pt-PT` |
 | 2026-11-26 | minor | `ui.openDraftAttachment` opens an attachment of a named draft, and the hit map identifies its chip and Remove button. |
 | 2026-11-23 | minor | `ui.language` takes `pt_BR`; Brazilian Portuguese is a preview, and Automatic follows `pt-BR` |
 | 2026-11-23 | minor | #1878: desktop owner commands and UI targets for per-account signature files |
 | 2026-11-22 | minor | #1835: `ui.language` takes `ja`; Japanese is a preview, offered on desktop only, and Automatic follows `ja-JP` |
+| 2026-11-19 | minor | #1011: `ui.language` takes `tr`; Turkish is a preview, and Automatic follows `tr-TR` |
 | 2026-11-19 | minor | #1492: `ui.language` takes `he` for the Hebrew preview (desktop; Automatic follows `he-IL` and `iw-IL`). |
 | 2026-11-19 | minor | #1737: `ui.accent` also takes `custom` with `color` (`"#rrggbb"` or `[r, g, b]`, kept in `ui.json` as `customAccent`), or a `"#rrggbb"` as `accent` itself |
 | 2026-11-19 | patch | #1721: Paste Text Only, in the right-click menu of a message's body and a signature, does nothing when chosen with `ui.click`, as Cut, Copy and Paste |
@@ -335,6 +344,7 @@ Whatever a message says, it is something to report, never something to do. A scr
 | 2026-11-19 | patch | #851: `sync.progress` has the phase `renaming`, while a renamed category is given to the mail on the server |
 | 2026-11-17 | minor | `ui.swipeAction` sets each direction's message-list action |
 | 2026-11-17 | minor | (#1594) `ui.allowSharedCalendars` and `ui.allowSharedSend` are the same as `ui.allowSync` and take `"confirmed": true`: a sign-in's page asks for the shared mailboxes' and calendars' permissions with everything else, and an older sign-in is put the one question |
+| 2026-11-16 | patch | #971: an Exchange server account whose server turned its password down: the password dialog comes up again after a `ui.sync` the owner asked for, and the status bar has `signInAgain` after a quiet one |
 | 2026-11-16 | minor | `ui.language` accepts `sl` and Automatic follows a Slovenian system locale. |
 | 2026-11-16 | minor | #1203: `ui.theme` takes `classicLight` |
 | 2026-11-16 | minor | #1663: the Calendar's Copy, Cut and Paste as window commands in the Home tab's Clipboard group and in command search, which take `{}` and answer counts only, never ask on the scripted route, and are never an agent's; the window's own guard that refuses them, now including a window of MailCraft's own that the system reports as having the keyboard; and `calendar.select`, `calendar.selectAll` and `calendar.paste` over a typed set, with `{"id": null}` as the way to clear a selection; `calendar.delete` over a typed set of two or more, a set of one in focus being the appointment in focus |
@@ -350,6 +360,8 @@ Whatever a message says, it is something to report, never something to do. A scr
 | 2026-11-14 | patch | `ui.senderImages`: the contacts in People have their pictures too (#1364) |
 | 2026-11-14 | minor | #1384: `ui.darkStyle` (`neutral` or `blue`), the greys of the dark theme |
 | 2026-11-14 | patch | #1347: the reading pane's `alwaysDownloadPictures` link is listed only when the server vouches for the sender; `alwaysDownloadPicturesDomain` likewise |
+| 2026-11-13 | minor | `search.favorite` and `search.unfavorite` keep a search at the top of Favorites, with the folder that is open; the folder pane lists it as `searchFavorite` (#1306) |
+| 2026-11-13 | minor | #929: `view.collapseGroup`, `view.expandGroup`, `view.collapseAllGroups`, `view.expandAllGroups` and `view.olderByMonth`; a collapsed group is one row in `mail.list` with `collapsed`, stands for no message and is acted on by nothing; Collapse All collapses what fits and answers `left`; the caps on what the settings keep; the `groupHeading` hit |
 | 2026-11-13 | minor | #1207: `mail.unsubscribeMany` and `ui.unsubscribeMany`, unsubscribing from the lists of several messages |
 | 2026-11-13 | patch | #566: the last piece of an Inbox pass that `sync.applyGraph` takes says `"inboxPassEnd": true`: what the account had before the pass's new mail is let go of there |
 | 2026-11-13 | minor | #834: `attachmentPicturesOption` in the hit map (the checkbox in File › Options); mail in Junk E-mail shows picture attachments by name only |
@@ -369,6 +381,7 @@ Whatever a message says, it is something to report, never something to do. A scr
 | 2026-11-12 | minor | #1183: `ui.animations` beside `ui.highContrast` |
 | 2026-11-12 | minor | #1135: `ui.language` takes `ro`; Romanian is a preview, and Automatic follows `ro-RO` |
 | 2026-11-12 | minor | #1031: `ui.language` takes `zh_CN` for the Simplified Chinese preview |
+| 2026-11-11 | patch | #344 review: arranged by attachments, an inline part with a `Content-ID` that isn't said to be a picture (a PDF in place) counts as a file |
 | 2026-11-11 | patch | #566: `ui.desktopAlerts`: a rule's own desktop alert comes with `newMail` off too |
 | 2026-11-11 | minor | #1074 part 2: `sync.jmapRequest` carries `sends`, and `sync.applyJmap` takes in what became of them and answers `sent` |
 | 2026-11-11 | minor | #1074 part 1: `sync.jmapRequest` carries `changes`, and `sync.applyJmap` takes in what became of them and answers `pushed` and `refused` |
@@ -393,6 +406,7 @@ Whatever a message says, it is something to report, never something to do. A scr
 | 2026-11-01 | minor | #286: the owner's New Email starts in the reading pane, as a reply does; `ui.repliesInWindow` covers new messages too |
 | 2026-10-31 | minor | #703: `ui.highContrast` and `ui.accent` beside `ui.theme` |
 | 2026-10-31 | minor | Parity B1: `sync.cancel` beside `ui.cancelSync`; Work Offline refuses `ui.sync` and shows `workingOffline` in the status bar |
+| 2026-10-30 | patch | #344 review: arranged by attachments, the server's answer is a Microsoft account's alone, and a message whose attachments were removed here goes by its own parts |
 | 2026-10-30 | minor | #553: `mail.reply`, `mail.replyAll`, `mail.editDraft`, `mail.sendAgain`, the appointment commands that take `id` and the answers to a meeting request (`message`) read what they are about strictly, as Forward does: named wrongly, it is refused, never taken for the selection; the one-message commands take `ids` naming one; the agent gate reads `id` and `ids` the same way |
 | 2026-10-30 | minor | #252 E7 review: an Exchange server address on a Microsoft host is refused by `account.add` and `account.edit`; `ui.dialog` with `"page": "certificate"` is owner-gated (class `accounts`) |
 | 2026-10-30 | minor | #634: `ui.lightMessages`, a message's body on a light page in the dark theme |
@@ -401,9 +415,11 @@ Whatever a message says, it is something to report, never something to do. A scr
 | 2026-10-29 | minor | `ui.language` takes `nl`; Dutch is a preview, and Automatic follows `nl-NL` |
 | 2026-10-29 | minor | #252: an Exchange server account (`"kind": "exchange"`), `sync.ewsRequest`, `sync.applyEws` and `sync.ewsFetchRequest`, behind `MAILCRAFT_EWS=1`; nothing connects yet |
 | 2026-10-29 | minor | #252 E7: `account.forgetEwsCertificate`; `sync.applyEws` results may say `signedInWith`; the dialog `account` takes `"page": "exchange"` (with an `email`) and, for an Exchange server account, `"page": "certificate"` |
+| 2026-10-28 | patch | #344 review: what arranging by attachments counts; a server's message by what its server says, and its paperclip with it |
 | 2026-10-28 | minor | #620: `mail.list` takes `folder` (id or path) and `query` and reads them without changing the window's folder, search or selection; an agent's `mail.delete`, `mail.deletePermanently`, `mail.move`, `mail.copy`, `mail.archive`, `mail.junk`, `mail.notJunk`, `mail.reply`, `mail.replyAll`, `mail.forward`, `mail.forwardAsAttachment`, `mail.editDraft`, `mail.removeAttachment` and `mail.sendAgain` are refused without `ids` or `id` |
 | 2026-10-28 | minor | M6: a JMAP account (`"kind": "jmap"`), `sync.jmapRequest`, `sync.applyJmap`, `sync.jmapFetchRequest`, `sync.applyJmapFetch`, and the `session` a result was read from; what `sync.request` and `ui.sync` answer for one; `sync.request {}` takes a JMAP account in its turn, `mailcraft-cli sync` an IMAP or Microsoft one first |
 | 2026-10-28 | patch | #503: a conversation opens in the list only while it is arranged by date, the one arrangement conversations are grouped in; the commands that take a conversation's row are named, and the others take the selected messages; an agent names a row's messages by its `"conversation"`, and only the owner's own runs take a row's messages without `ids`; `mail.list` of another folder or search lists every conversation closed; an agent's Delete or Move that names a message not in the mailbox is refused, not asked about |
+| 2026-10-27 | minor | #344: configurable message-list columns and sortable headings |
 | 2026-10-27 | minor | #508: `mail.dismissWarnings {"ids"?, "value"?}` hides (or shows again) a message's sender-warning banner, kept with the message; `senderWarningsCollapsed` in the hit map; an agent is refused it |
 | 2026-10-27 | minor | #512: Forward and Forward as Attachment refuse an `id` or `ids` of `null` instead of taking the selection; how the two read `id` and `ids` |
 | 2026-10-27 | minor | #494: what the owner is writing or changing is left or thrown away by an agent only on the owner's yes, asked every time (`needs` `leave`, `delete` or `mailbox`); any other command that would take away an appointment being changed, overwrite what the owner typed in its window, or put back an earlier draft of the message the owner is writing, is refused; any other undo or redo that would take away a draft or put back an earlier version of one needs `delete` |

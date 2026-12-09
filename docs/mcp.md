@@ -1,6 +1,6 @@
 # MCP server
 
-> **Last reviewed:** 2026-10-15 · **Last updated:** 2026-11-23 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365)
+> **Last reviewed:** 2026-10-15 · **Last updated:** 2026-12-07 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365)
 
 MailCraft speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio, so
 agents can read, file and write mail and keep a calendar. Each message is one line of at most
@@ -293,6 +293,12 @@ shared mailbox's folder in view, the owner's own account), and keeps it on that 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-07 | patch | #2420: an Encrypted message's `digitalSignature` is null for an agent, even once the window has opened it and shows a signature found inside |
+| 2026-12-05 | minor | #1006: `compose.editQuote` and `compose.removeQuote` (class `safe`) fold or remove a reply's or forward's HTML original without returning message text |
+| 2026-12-03 | patch | #1420: `mail.savePicture` is a command whose `path` an agent names only inside `--files DIR` |
+| 2026-12-01 | minor | #1092: `list_events` passes `calendars`; an event's `uid` is framed as untrusted |
+| 2026-11-30 | minor | #30 part 5: `compose.sign` and `account.setSigning`; turning Sign off asks the owner, and the Send question says how the message is signed |
+| 2026-11-30 | patch | #2184: `mcp --file` takes the mailbox's lock the window takes and refuses a file that is open; several clients at once use one app with `--control` and `mcp --connect` |
 | 2026-11-23 | patch | `read_message` and `mail.get`: `body` is the text of what the reading pane shows in every look of the message (the HTML as text, or the text part when the pane shows that), never a text part beside HTML that the pane doesn't show, and a picture's alt text only as its stand-in shows it; `bodyWithheld` says when words the wide pane shows were left out, or the HTML couldn't be read; `hiddenText` has what one look hides and alt text the pane doesn't show; `mail.digitalSignature`: a signed part beside others counts only when the pane shows what was signed; `list_messages` and `mail.list` say `unsearched`: how many messages the search had no time to read the text of, not listed and not known not to match; a row whose snippet there was no time to read has `snippetUnread` |
 | 2026-11-23 | minor | #625: `view.allAccounts` lists every account's Inbox (Drafts, Sent Items, Deleted Items, Archive) together |
 | 2026-11-22 | patch | SEC-2: files an agent may not have written include Markdown and keys, certificates and signatures, the kinds the attachment opener asks about first |
@@ -301,6 +307,7 @@ shared mailbox's folder in view, the owner's own account), and keeps it on that 
 | 2026-11-19 | patch | #566: beside a rule that gives mail a category new on a list kept in step with Outlook, a change to the Safe or Blocked Senders that lets more mail through to it (with `settings`), an account's address (with `accounts`) or the time zone a rule for that mail reads, and a category rename after which a rule gives such a name (the new one, the old one kept by a rule for every account's mail, or what a rule that reads the category and those after it give) ask `send`, as beside a rule putting mail onto another server, and so does an undo or redo that puts back such a change to the Safe or Blocked Senders, such an address, or a list of categories beside such a rule |
 | 2026-11-18 | minor | #566 part 2: `send` also covers a rule that copies mail onto another account's server, and, beside a rule that puts mail there, changes to the rules, the Safe or Blocked Senders (with `settings`), a category rename, an account's address (with `accounts`) and the time zone; an undo or redo that puts mail or a rule on its way there |
 | 2026-11-18 | patch | #1674: the `delete` class no longer says an undo swaps the whole mailbox: undo puts back what its step changed |
+| 2026-11-17 | patch | #911: `mail.setGmailCategory` switched on |
 | 2026-11-17 | patch | #851: the question for `category.rename` on a list kept in step with Outlook says that the mail and events there get the new name, those not kept on this computer too |
 | 2026-11-16 | minor | #1544: `mail.react` (sends a reaction to the sender of a message) is `send` and refused without `id` or `ids` for an agent |
 | 2026-11-15 | minor | #1472: `read_message` and `mail.get` answer `authentication` (SPF, DKIM, DMARC as the account's own server wrote them, from its topmost `Authentication-Results` only); `list_commands` `query` also searches the params text, so `header` finds `mail.viewSource`; `dkimDomain` comes framed as untrusted |
@@ -312,6 +319,8 @@ shared mailbox's folder in view, the owner's own account), and keeps it on that 
 | 2026-11-12 | patch | #566: a rename of a category that rewrites the rules beside a rule putting mail onto another server asks `send`, and so does a change of the calendar's time zone beside such a rule that reads the days mail came by it |
 | 2026-11-12 | patch | #566: a change of an account's address or of the calendar's time zone asks `send` beside a rule putting mail onto another server when any rule for that mail reads it, not only that rule; `account.edit` named under `send`, with `accounts` as well |
 | 2026-11-12 | minor | #873: `ui.dropOnModule` (safe): what a message let go over Calendar, Tasks or People does, opening the new item's form; a message of which only the server's short preview is here is downloaded first; `mail.itemFromMessage` gives the plain text when the HTML reads as empty and drops the characters that show nothing |
+| 2026-11-11 | minor | #30 part 7: encrypting what the owner sends |
+| 2026-11-11 | minor | #30 part 6: `mail.get` says `encrypted` and `encryptedFormat`; what an Encrypted message opens to is never given to an agent; `mail.decryptAgain` is not for agents |
 | 2026-11-11 | patch | #566: a change to the Safe or Blocked Senders that lets more mail through to the rules (and an undo or redo that does) asks as a change to the rules does, `send` beside a rule that files mail onto another server |
 | 2026-11-11 | patch | #566: `send` covers making, switching on or running a rule that puts mail onto another account's server, every change to the rules beside one switched on, and an undo or redo that puts such mail or such a rule back; an undo looks only at the rules for the mail it changes, not at those that only take another place; the question names every server; `rules.add` without `account` is for the account in view, on its server when it can be |
 | 2026-11-11 | patch | #661: a rule call asked as `send` or `delete`, and an undo or redo that puts back rules, signatures or Safe and Blocked Senders whatever it is asked as, needs `settings` too, in the same question |

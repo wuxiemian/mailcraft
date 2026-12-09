@@ -1,6 +1,6 @@
 # Contributing to MailCraft
 
-> **Status:** current · **Written:** 2026-10-15 · **Last updated:** 2026-11-23 · **Change:** patch
+> **Status:** current · **Written:** 2026-10-15 · **Last updated:** 2026-12-01 · **Change:** minor
 
 Thank you for wanting to help. MailCraft holds people's mail, so the way work comes in matters as
 much as the work.
@@ -156,6 +156,7 @@ issue the maintainers read. Don't press it to try the window out: build with
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-01 | minor | Commits and pull requests carry no AI co-author trailer and are never authored as an AI; AI help is credited with the line "Human-reviewed, AI-assisted, nobody's mailbox harmed." |
 | 2026-11-23 | patch | `cargo xtask ci` runs `text-part`: a message's text part read as it is only where `xtask/text-part-readers.txt` says why |
 | 2026-11-20 | minor | New interface texts in a pull request are translated in every catalogue and marked `#, fuzzy`; left empty, they don't block a review |
 | 2026-11-17 | patch | The merge queue runs the whole suite on Linux alone; the push to `main` runs every system |

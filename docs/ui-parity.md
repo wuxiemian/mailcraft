@@ -1,6 +1,6 @@
 # Interface parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-28 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365, classic desktop)
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-12-07 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365, classic desktop)
 
 How the window compares with the target's. The look is the Craft apps' own (MailCraft's own colours,
 a cool grey window and a blue accent, one set of tokens for every pane); the *arrangement* is the one
@@ -121,6 +121,20 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-07 | patch | #2433: right-to-left: File pages and Folder Properties named by what is mirrored |
+| 2026-12-06 | minor | #2257: Rules: Create Rule… on a message's right-click menu and in Home › Rules, offering the message's sender, subject and the address it was sent to as conditions to tick |
+| 2026-12-05 | minor | #2369: Tasks shows the To-Do List, the tasks and the flagged messages together (every account's under All accounts; a shared mailbox's are left out), or the tasks alone; a message is ticked off with Mark Complete and taken off with Clear Flag, through Mail's flag commands; Next Week among the due-date groups |
+| 2026-12-05 | minor | #775: File › Info says which account is the default one, and Set as default chooses another |
+| 2026-12-04 | patch | #2340: the desktop main window remembers its size across launches at every interface scale. |
+| 2026-12-03 | patch | #2110: a reply too long for the server is refused with the reason, never cut |
+| 2026-12-03 | minor | #1420: a right click on a shown picture offers Save Picture As… (`mail.savePicture`) |
+| 2026-12-02 | patch | #2276: an online archive's mail in view, Always Move makes the mailbox's rule and Run Rules Now runs the mailbox's rules |
+| 2026-12-02 | patch | #2199: Folder pane: a folder holding unread mail has its name in bold, selected or not |
+| 2026-12-01 | minor | #1683: right-to-left layout for Hebrew is started: the languages line says which parts are mirrored and which are not |
+| 2026-11-30 | patch | #2159: an unsuccessful IMAP authentication retry retains the first refusal and asks before another Send/Receive can reuse that password |
+| 2026-11-30 | patch | #2001: Message list: over a completed message, the quick action keeps its check mark, and a click clears it |
+| 2026-11-29 | minor | #2110: the Backstage row says File › Info › Automatic Replies is there for Exchange server accounts too |
+| 2026-11-28 | minor | #2022: Reading pane: Space and Shift+Space page it from the message list too |
 | 2026-11-28 | minor | European Portuguese as a preview language (Português europeu (pré-visualização)). |
 | 2026-11-28 | patch | #2062: desktop IMAP first-refusal retry retains the password during a bounded authentication-only reconnect; persistent refusal follows the existing prompt |
 | 2026-11-27 | patch | #2035: Nested IMAP folders show the last part of their server path when their parent is present locally |
@@ -131,10 +145,12 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 | 2026-11-23 | minor | #625: Folder pane: All Accounts at the top (two accounts at least): All Inboxes, All Drafts, All Sent Items, All Deleted Items and All Archives, each every account's folder of that kind in one list with an account stripe and name on each row |
 | 2026-11-22 | minor | #1835: Japanese as a preview language: 日本語 (プレビュー) in File › Options, a 24-hour clock, the week from Sunday, year-month-day |
 | 2026-11-22 | patch | SEC-2: on Linux and the BSDs, an attachment of a kind the desktop doesn't know by name, or that it takes for another kind, is refused and can be saved; Markdown, keys, certificates and signatures are asked about first |
+| 2026-11-21 | minor | #1278: Composer: Format Text › Show/Hide ¶ shows paragraph marks, spaces, tabs and manual line breaks while editing a message, a pasted table or a signature; the switch is kept; they are not sent |
 | 2026-11-21 | patch | Composer: a selected picture is sized by any of its four corners; Escape while one is held puts it back; one sized from a left corner keeps its place in the text and grows to the right on release |
 | 2026-11-21 | minor | #1818: Folder pane: an Exchange server account's online archive under a heading of its own after the mailbox, Loading… or needs a connection until its folders come, with Refresh and Hide Online Archive; a read that failed says so and waits for Refresh, and without a password it says to Send/Receive the mailbox |
 | 2026-11-21 | minor | #1797: Spelling dialog (F7), Subject checking, File › Options › Spelling, and Ignore All / Add to Dictionary |
 | 2026-11-20 | minor | #1739: Reading pane: after a click in the message the keyboard scrolls it |
+| 2026-11-19 | minor | #1011: Turkish as a preview language: Türkçe (önizleme) in File › Options, a 24-hour clock, Monday first, day-month-year |
 | 2026-11-19 | patch | #1280: Composer: a picture file let go over a message in HTML goes into its text at the caret, in a window of its own as in the reading pane; one the text can't take, and any other file, is attached |
 | 2026-11-19 | minor | File › Options › General › Accent: a fifth swatch, Custom color, with a picker and a hex field; a custom colour is fitted to the theme so the contrast rules hold in the light and both greys of the dark theme, and in high contrast (#1737) |
 | 2026-11-19 | minor | #1657: Message list: a darker line between rows, unread senders in the accent color, a row with nothing to preview centred, and View › Shade Alternate Rows |
@@ -158,6 +174,8 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 | 2026-11-14 | minor | #1197: spreadsheet ranges pasted into HTML mail keep their table and supported cell formatting |
 | 2026-11-14 | minor | #1385: Folder pane: a shared mailbox can be named too, in its own Account Settings (its name and colour only, kept on this computer) |
 | 2026-11-14 | minor | #1384: the dark theme in neutral greys or, chosen in File › Options › General › Dark theme, the blue-tinted greys it had before |
+| 2026-11-13 | minor | Advanced Search can save the search it shows at the top of Favorites, and opening it returns to that folder (#1306) |
+| 2026-11-13 | minor | #929: Message list: groups collapse and expand, kept for each folder, and Older Mail by Month and Year |
 | 2026-11-13 | minor | #834: File › Options: a checkbox for showing picture attachments as pictures; Junk E-mail always shows names only |
 | 2026-11-13 | minor | #1010: Georgian as a preview language: ქართული (საცდელი) in File › Options, a 24-hour clock, Monday first, day-month-year |
 | 2026-11-13 | patch | The dark theme in neutral greys in place of blue-tinted ones (normal and high contrast), the accents' washes on them |
@@ -165,6 +183,8 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 | 2026-11-13 | minor | #1174: Module bar: a row at the foot of the pane on the left as well as the bar down the window's edge (View › Layout › Navigation Bar) |
 | 2026-11-13 | minor | #969: Composer: Courier New in the font list, fixed width for text art and columns lined up with spaces |
 | 2026-11-13 | minor | #544: Optional Close to system tray, an icon only while enabled, Show, Send/Receive and Quit, first-close guidance, Dock restoration and recovery when the tray disappears; Linux/FreeBSD use X11/XWayland only when enabled and reachable |
+| 2026-11-12 | minor | #32 part 2: File › Print prints the module in view; the Print dialog asks the calendar's style (Month, Day by day) |
+| 2026-11-12 | minor | #32 part 1: File › Print (Print dialog: printer, copies, pages, paper, both sides, colour) and Save as PDF in Backstage, the File menu and a message's menu |
 | 2026-11-12 | patch | #566 part 2: a rule's desktop alert with the switch for new mail off: as people use Outlook's, not a claim about Outlook |
 | 2026-11-12 | minor | #1176: Folder pane: Move to Folder and Copy to Folder without a folder ask which in Move Items or Copy Items |
 | 2026-11-12 | patch | #1158: Title bar: the row is 36 points high everywhere but in macOS' integrated title bar, was 48 |
@@ -181,6 +201,8 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 | 2026-11-08 | minor | #797: the composer's From lists, under each IMAP account, the other addresses it sends from (Account Settings › Other addresses you send from); a reply, Reply All or forward is from the address the original was sent to |
 | 2026-11-08 | minor | #893: each account can have a colour (Account Settings › Colour; a new account gets one of the palette's that no other has): a dot after its name in the folder pane, and a stripe down the left edge of its mail's rows in a search of All Mailboxes |
 | 2026-11-07 | minor | #873: Module bar: a message dropped on Calendar, Tasks or People opens a new appointment, task or contact filled in from it |
+| 2026-11-05 | minor | #653: File › Info and Account Settings: the Mail to keep offline slider for IMAP accounts |
+| 2026-11-05 | minor | #580 part 2: Align Left, Center and Align Right in the Basic Text group and in Format Text's Paragraph group, and Ctrl+L/E/R while the body or a signature has the keyboard (the browser keeps those keys); the editor draws an aligned line, its pictures included, as it is sent, and a picture on a centred line is sized about its middle by any corner |
 | 2026-11-05 | minor | #580: paragraphs aligned left, centred or right in a message and a signature (`format.align`); list items stay left; a blank line's alignment is not kept; not in the Commands list |
 | 2026-11-05 | patch | #727: Composer: a click on another message saves the reading pane's message to Drafts and shows the one clicked; the list's keys move no hidden selection |
 | 2026-11-05 | minor | #601: Reading pane: a picture behind a table, a cell or a block is shown when it is in the message itself, never from the web |
@@ -209,6 +231,7 @@ people use Outlook's to be told of some mail alone, and for a Gmail account set 
 | 2026-10-29 | minor | Dutch as a preview language: Nederlands (voorbeeld) in File › Options, a 24-hour clock, Monday first, day-month-year |
 | 2026-10-29 | minor | #634: in the dark theme, messages can be kept on a light page in their own colours |
 | 2026-10-29 | minor | #566: the Rules dialog shows one account's rules at a time, the server's apart, with where each is kept, Move Up, Move Down and Keep on Server; a new rule's Keep on the server box, greyed with why when the server can't do it; Always Move Messages From This Sender opens the new rule filled in (the two lists and the filled-in rule are MailCraft's own); "Rules:" in File › Info |
+| 2026-10-27 | minor | #344: configurable message-list columns and sortable headings |
 | 2026-10-27 | minor | #547: Insert › Pictures and Ctrl+V of a picture in the message body |
 | 2026-10-27 | minor | #516: Junk E-mail Options shows an account drop-down; Safe and Blocked Senders are kept per account |
 | 2026-10-27 | minor | #557: a right click where you type opens Cut, Copy, Paste and Select All: the composer's body and lines, and every other text field |

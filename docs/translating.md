@@ -82,6 +82,7 @@ Agreement](../CLA.md).
 | 2026-11-23 | minor | Brazilian Portuguese as a preview language (`pt_BR.po`); File › Options names it Português do Brasil (pré-visualização) |
 | 2026-11-22 | minor | #1835: Japanese as a preview language (`ja.po`), on desktop only |
 | 2026-11-20 | minor | New texts in a pull request: a draft translation in every catalogue, marked `#, fuzzy`; empty ones don't block a review |
+| 2026-11-19 | minor | #1011: Turkish as a preview language (`tr.po`); File › Options names it Türkçe (önizleme) |
 | 2026-11-19 | minor | #1492: added the Hebrew preview catalogue (`he.po`), `iw` alias support, macOS `SFHebrew.ttf` fallback, and Android `he` locale support (desktop and Android; excluded on wasm until the browser build has a Hebrew font). |
 | 2026-11-16 | minor | Slovenian as a preview language (`sl.po`), with its four plural forms (singular, dual, the plural for 3 and 4, and the genitive plural) |
 | 2026-11-16 | minor | added the Czech preview catalogue (`cs.po`), with its three plural forms. |

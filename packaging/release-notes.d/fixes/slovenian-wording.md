@@ -1,1 +1,0 @@
-- Slovenian preview: a single printed page, the Outbox folder and quoted names use the language's own forms ([#1526](https://github.com/UCSLabs/mailcraft/issues/1526)).

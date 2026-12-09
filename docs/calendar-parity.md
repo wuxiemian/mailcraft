@@ -258,6 +258,8 @@ Manual and native acceptance remain unperformed; this is not whole-platform acce
 
 | Date | Change |
 |---|---|
+| 2026-12-05 | #2353: a Microsoft 365 group's address opens the group's calendar, read-only, read at the group with `Group.Read.All`; until that is given it waits on the list; its events remind nobody; within the same 20 calendars a job brings down, room for the known groups kept first |
+| 2026-12-01 | #2209: the date navigator selects whole weeks by dragging along the week margin. |
 | 2026-11-18 | #1674: the row on changes reaching the server: an undo puts back only the events it changed, and what a download brought for the others meanwhile stays, with three exceptions named: a move to another time zone (subscribed calendars' events stay but show at the wrong time, out by the difference between the zones, until a refresh brings the calendar's file again), an event the change only forwarded, and a calendar a download listed or removed since |
 | 2026-11-18 | #1664: a copy of an item with files attached is refused, as a move of one is, rather than made without its files |
 | 2026-11-16 | #1663: selecting several items in the time grid, the all-day row and Month, and copying, cutting, pasting or deleting the set — with Ctrl+C/X/V, the item's menu, the Home tab's Clipboard group and Command Search; what the question about mail names (each item under the account that sends it, with its time and its people); what a move of ordinary appointments keeps, that a day of a series is changed as that day, that a copy of an item with files attached is refused for the set as for one item, and the limits of what is exercised |

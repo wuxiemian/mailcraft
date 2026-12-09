@@ -154,7 +154,7 @@ See [docs/mcp.md](docs/mcp.md) and [docs/control-protocol.md](docs/control-proto
 | L4 | `engine` | Session, undo, the command registry, the feature catalog, file dispatch |
 | L5 | `host`, `mcp` | What a platform gives the program below the window; MCP server |
 | L6 | `ui-egui`, `mobile` | The Outlook-style front end (swappable); the binding for the phone apps |
-| Apps | `mailcraft`, `mailcraft-cli`, `mailcraft-web`, `mailcraft-android` | Desktop, command line, browser, Android (under way, not in a release yet) |
+| Apps | `mailcraft`, `mailcraft-cli`, `mailcraft-web`, `mailcraft-android` | Desktop, command line, browser, Android (first release in 0.17.0) |
 
 A crate may only depend on lower layers, and nothing below L6 knows about the UI toolkit (`cargo xtask layers` enforces both). More in [docs/architecture.md](docs/architecture.md).
 

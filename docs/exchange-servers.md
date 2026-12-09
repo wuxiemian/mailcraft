@@ -1,6 +1,6 @@
 # Exchange servers other than Microsoft's
 
-> **Last reviewed:** 2026-10-30 · **Last updated:** 2026-11-14 · **Change:** minor
+> **Last reviewed:** 2026-10-30 · **Last updated:** 2026-12-02 · **Change:** minor
 
 An Exchange server account (#252) reaches an organisation's own mail server through Exchange Web
 Services, for mail and, as a preview, its own calendars (contacts and to-dos are not kept in step
@@ -187,6 +187,10 @@ and modern sign-in (not built), a shared mailbox, and Autodiscover from an addre
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-02 | minor | #962: the calendar round trip on Grommunio (a preview): what works and what was not tried |
+| 2026-11-28 | minor | #2045: Zimbra: its EWS leaves the ids out of a folder's changes; the listing steps down to the ids and asks each message with `GetItem`; seen working on a real server |
+| 2026-11-20 | minor | #1783: Kerio Connect 10.0.8 seen; its list pages carry whole messages, which now cost smaller pages instead of a stalled account |
+| 2026-11-18 | minor | #484: Exchange Server 2019: where Outlook on the web keeps the signature, the names it is kept under, and what MailCraft takes in |
 | 2026-11-14 | minor | #1349: Exchange Server 2010: what the reporter's server refused and how MailCraft now asks it; not yet tried again against that server |
 | 2026-11-04 | patch | #746: Exchange Server 2019 seen working for mail (Basic over TLS, 24,574 messages, exact folder counts), and taken off the not yet tried list |
 | 2026-11-01 | minor | #252: Exchange server accounts are on for everyone, for mail; the testing switch is gone |

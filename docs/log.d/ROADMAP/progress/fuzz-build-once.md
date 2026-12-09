@@ -1,1 +1,0 @@
-| 2026-12-07 | The Fuzz workflow builds the picked targets once, in a job of its own with a build cache that only the weekly run and main write, and each target's job runs the program it built for its minute; the same targets, time, corpus, seeds and sanitizer, on a dated nightly |

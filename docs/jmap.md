@@ -1,6 +1,6 @@
 # JMAP accounts
 
-> **Last reviewed:** 2026-10-28 · **Last updated:** 2026-11-25 · **Change:** minor
+> **Last reviewed:** 2026-10-28 · **Last updated:** 2026-12-06 · **Change:** minor
 
 A JMAP account is one whose server speaks JMAP (RFC 8620 and RFC 8621) over HTTPS. MailCraft reads
 such an account in the desktop app and in the browser build, takes what you change in its mail up
@@ -301,7 +301,18 @@ File › Open, and give the token when Send/Receive asks.
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-06 | patch | #1522: an account whose session turns the password or token down while push listens is treated as a turned-down Send/Receive: the password or token is forgotten, the owner is told, and the next Send/Receive asks for it again |
+| 2026-12-06 | patch | #1072: a whole series answered here gives way to the server's occurrences, so its dates outside the stretch no longer show |
+| 2026-12-06 | patch | #1072: an invitation to one occurrence of a series is about the occurrence the server says the series has at that time, and of two on that day it can't tell apart, about neither |
+| 2026-12-06 | patch | #1072: a meeting answered before the server's calendar showed it shows once when the server's copy comes, which takes the place of the copy made here |
+| 2026-12-05 | patch | #1522: a page that hands over no password or token once the event stream has been open counts as no push, not as turned down |
+| 2026-12-05 | patch | #1522: the wait before the event stream is opened again is said to be five minutes at most, also when the stream asks for longer |
+| 2026-12-03 | patch | #1522: an event source that alone turns the password or token down, while the session takes it, counts as no push: the account is left alone for a day and its timer goes on, instead of waiting for the owner |
+| 2026-12-01 | patch | #1522: a Send/Receive follows every opening of the event stream, the first too; a change heard while it still waits its turn queues nothing more; an account whose password or token is turned down waits for the owner's Send/Receive |
+| 2026-12-01 | minor | Calendars read over JMAP for Calendars, read only (#1072) |
+| 2026-11-28 | minor | #1522: new mail the moment the server has it in the browser build, through the event source read with `fetch` and the credential in the `Authorization` field; what the server has to allow for the stream |
 | 2026-11-25 | minor | Contacts kept in step both ways over JMAP for Contacts (#1068, #1076) |
+| 2026-11-20 | minor | #1014: the desktop app reads JMAP accounts too, takes changes up and sends mail, over HTTPS on a thread of its own: what it keeps of the credential, the redirects it follows and the certificate it takes; trying it against the stand-in |
 | 2026-11-14 | patch | #1074: which identity a message is sent as (not an alias with an identity of its own), and that who got a blind copy isn't kept after sending |
 | 2026-11-13 | patch | #1074 part 2: a copy still marked as a draft may have gone too, and it may be in Drafts; what is read or flagged here is not in the message sent; a copy is moved into Sent on a server that keeps an email in one mailbox |
 | 2026-11-13 | patch | #1074 part 2: a message whose answer was lost says to look in Sent for a copy no longer marked as a draft, since a copy is there either way |

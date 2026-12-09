@@ -1,6 +1,6 @@
 # Mail privacy and hostile-input rules (full detail)
 
-> **Last reviewed:** 2026-11-17 · **Last updated:** 2026-11-28 · **Change:** minor
+> **Last reviewed:** 2026-11-17 · **Last updated:** 2026-12-07 · **Change:** minor
 
 The detailed rules behind `AGENTS.md` › Mail is private and mail is hostile. Read this before touching HTML rendering, picture or sender-image fetching, sign-in/OAuth scopes, secrets, Favorites, provider lookup, Exchange/EWS setup, TLS or header writing.
 
@@ -23,9 +23,18 @@ The detailed rules behind `AGENTS.md` › Mail is private and mail is hostile. R
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-07 | patch | Calendars and contacts: an online archive never has calendar or contacts servers of its own; Find's homes are kept only on hosts the owner saw named; the window closes when another mailbox takes the place of its own (#2412) |
+| 2026-12-06 | patch | Calendars and contacts: a token (a JMAP bearer token, an OAuth sign-in's, one GNOME Online Accounts holds) never goes to a calendar or contacts server, in Find too; such accounts' servers always have a password of their own (#2408) |
+| 2026-12-05 | minor | `Group.Read.All` (#2353): a calendar job asks for a token with it by itself, and only once an address the owner opened is found to be a Microsoft 365 group's, to read that group's calendar; never on a sign-in's page nor in the one question; in the administrator's approval with the rest |
+| 2026-12-04 | minor | #1089: the outgoing server's own password lives in `MailApp::outgoing_passwords` and, when remembered, in the credential store under its own `smtp` name, bound to that server and the name it signs in with; never in the mailbox |
+| 2026-12-02 | patch | Confirm servers lists the origin of every calendar and contacts home an account names, and the confirmation's fingerprint covers them and a Zimbra account's server, so a file confirmed once that is pointed at another calendar server or Zimbra server is asked about again; Find in Calendars and Contacts searches nowhere until a file's servers are confirmed; calendar and contacts settings of an account that may have none are never used (#2280) |
+| 2026-12-02 | patch | Finding calendar and contacts servers: a known provider's own DAV host, exactly as its preset names it and over `https` on port 443, has its bare 401 answered as a typed host's is; a look-alike host, another port or `http` does not (#1832) |
+| 2026-12-01 | minor | Find for calendar and contacts servers: what it sends and where the password may go; an Exchange server account's mail password never goes to a calendar or contacts server (#1971) |
+| 2026-12-01 | patch | Secrets: on Linux an account linked from GNOME Online Accounts has its mail passwords asked of GNOME when it connects, kept only in memory and never stored; no sign-in token is asked for; the Flatpak build may talk to GNOME Online Accounts (#989) |
 | 2026-11-28 | patch | A sender's picture goes only by an `Authentication-Results` nobody but the account's server can have written: on Exchange Online its own above its edge hop, elsewhere a provider's that writes one on every message, or one with the server's id above the hop at which it took the mail in; a Cyrus store's own hop is not looked past, so its mail never vouches; nor does mail a version before split, whose server hop may be in its block (written out as a message, an export or a copy put on a server, it leaves its verdicts behind), or mail from a file (#2059) |
 | 2026-11-27 | minor | The presentation whitelist adds a table's `cellpadding`, Outlook's `mso-padding-alt`, `mso-margin-top-alt` and `mso-margin-bottom-alt` (only where the plain property is missing), and a `height` on an empty block or cell with a background, drawn as a bar of at most 64 pixels (#1966) |
 | 2026-11-27 | minor | The weight read from `font-weight` is kept as its number (and `lighter`, `bolder`), not only as bold; the phone draws a message's families in its own fonts by kind (#1966) |
 | 2026-11-25 | minor | Contacts of a Microsoft account go to its server only with the owner's permission (Contacts.ReadWrite, Contacts.ReadWrite.Shared, asked for by a job of its own, never on a sign-in's page), only the fields changed, and somebody else's folder that refuses a change can only be read (#1917) |
 | 2026-11-22 | patch | A reply's or forward's quoted original leaves out everything the reading pane leaves out, ended where the pane ends it, at the width and in the theme of the pane or window it was read in, as the other places that read it for one not read there, else only what every look shows (none of its body when its looks can't all be told), however a template, a hidden element or an element left out whole nest; only the pictures the pane drew, no tooltips, no descriptions of drawn pictures in the message; items made from a message start with the same text; an original shown as its text part is quoted as that text, one not read there as HTML unless the HTML holds nothing |
+| 2026-11-21 | minor | #565: record which SVG pictures the reading pane can show, the limits on reading and drawing them off the window thread, and the browser fallback |
 | 2026-11-17 | major | First version: the detailed mail privacy rules, moved word for word from `AGENTS.md` to keep the agent instructions short |

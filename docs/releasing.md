@@ -1,6 +1,6 @@
 # Releasing MailCraft
 
-> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-11-29 · **Change:** minor · **Status:** releases v0.1.0 to v0.15.0 were built and published by `release.yml` and `package.yml` on GitHub's runners, for every platform in the table below; v0.5.0 is the first with MailCraft's own release signature (`SHA256SUMS.txt.sig`, verified by the in-use key), and none is signed by the operating systems' signatures yet (gap #18).
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-12-09 · **Change:** minor · **Status:** releases v0.1.0 to v0.16.0 were built and published by `release.yml` and `package.yml` on GitHub's runners, for every platform in the table below; v0.5.0 is the first with MailCraft's own release signature (`SHA256SUMS.txt.sig`, verified by the in-use key), and none is signed by the operating systems' signatures yet (gap #18).
 
 This file is MailCraft's release recipe. The scripts in `packaging/` are WordCraft's with MailCraft's
 names, and differ from them only where the program does (what it opens, its description, its
@@ -263,10 +263,14 @@ GitHub's command line (`gh attestation verify <file> -R UCSLabs/mailcraft` does 
 online).
 ## The Android release
 
-**Off for now (since 0.14.0):** `release.yml`'s `android` and `android-e2e` jobs run only when the
-repository variable `ANDROID_RELEASE` is `true`, and it isn't set, so a release has no APK and
-nothing goes to Google Play. Android CI on pull requests is unchanged. What
-follows is how it works when the jobs are turned back on.
+**On again from 0.17.0:** `release.yml`'s `android` and `android-e2e` jobs run only when the
+repository variable `ANDROID_RELEASE` is `true` (it was off from 0.14.0 to 0.16.0, so those
+releases have no APK). It is set, with the secrets below, before 0.17.0 is tagged. Google Play
+takes a new app's first build only by hand: 0.17.0's signed AAB (version code 170099) was
+uploaded in Play Console, so the tag run's upload of the same version code is refused, which
+is a warning, not a failed release. From the next release the AAB goes up as below. Before a
+release with Android is published, check that the draft has the signed APK and that its notes
+say no more about Google Play than is true that day.
 
 The same version tag builds the Android app (`.github/workflows/android.yml`, called from
 `release.yml` beside `package.yml`). It has the desktop's shape:
@@ -334,7 +338,7 @@ MailCraft, and where each part stands:
 
 | Needs | State |
 |---|---|
-| One release per version with Craft file names and `SHA256SUMS.txt` | The workflow above produces it; twenty-four have been published, v0.1.0 to v0.15.0 |
+| One release per version with Craft file names and `SHA256SUMS.txt` | The workflow above produces it; twenty-five have been published, v0.1.0 to v0.16.0 |
 | An icon in the Craft style: an engraved animal in black ink and cream on one flat app colour, in the rounded tile (`rx` 112 of 512, the figure clipped 6 units in) | MailCraft's icon is its own instead (an envelope that is also a calendar page, on a blue tile): `cargo xtask icon` builds every size from `assets/app-icon/source/mailcraft.svg`. The launcher takes its 128 px PNG as it is |
 | A row in the launcher's catalog (`crates/core/src/catalog.rs` in `storytold/craft-launcher`): id, name, tagline, what it is like, colours, `owner/repo`; for an app outside the organisation also its own reverse-DNS id and publisher (the "community apps" group) | A pull request on that repository, after the first release; the 128 px icon goes with it |
 
@@ -445,6 +449,9 @@ and in the Flatpak (which is granted `org.freedesktop.secrets` for it).
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | The Android release is on again from 0.17.0; the first Play build goes up by hand |
+| 2026-12-08 | Twenty-five releases published, v0.1.0 to v0.16.0, in the status line and the checklist |
+| 2026-12-07 | Fuzzing uses a dated nightly (`NIGHTLY` in `fuzz.yml`); who moves it, how, and when its build cache follows |
 | 2026-11-29 | Twenty-four releases published, v0.1.0 to v0.15.0, in the status line and the checklist |
 | 2026-11-22 | Twenty-three releases published, v0.1.0 to v0.14.0, in the status line and the checklist |
 | 2026-11-20 | The Android jobs in `release.yml` are kept off by the repository variable `ANDROID_RELEASE` instead of `if: false`, which actionlint refuses |

@@ -1,1 +1,0 @@
-- A mailbox file that lists more clear copies of Encrypted messages still to look for than MailCraft keeps (a file edited by hand, say) no longer makes it stall when you send an Encrypted message: the newest 64 are kept, as MailCraft keeps them itself, and an account's go when you remove the account ([#2432](https://github.com/GITHUB_REPOSITORY/issues/2432)).
