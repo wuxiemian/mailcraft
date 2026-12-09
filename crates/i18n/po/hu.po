@@ -672,6 +672,12 @@ msgid "A file dialog is already open."
 msgstr "Már van fájlablak."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A key belongs to the service's address: changing the address forgets it. The key and the translation are kept in memory, and neither is ever written to the settings or the logs."
+msgstr "A kulcs a szolgáltatás címéhez tartozik: a cím megváltoztatása elfelejti. A kulcs és a fordítás a memóriában marad, és soha nem íródik a beállításokba vagy a naplókba."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -784,6 +790,12 @@ msgstr "A leiratkozást kérő üzenet {from} címről {to} címre megy a Postá
 #, fuzzy
 msgid "A message to somebody who has no Public key goes as it is, and the window says so before Send."
 msgstr "A nyilvános kulccsal nem rendelkezőnek szánt üzenet változtatás nélkül megy el, és az ablak ezt jelzi a Küldés előtt."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A message's subject and text go to the service only when you press Translate on it, over HTTPS. Nothing is translated by itself, and an agent can't translate."
+msgstr "Az üzenet tárgya és szövege csak akkor megy a szolgáltatáshoz, amikor a Fordítás gombra kattint, HTTPS-en. Semmi nem fordul le magától, és egy ügynök nem fordíthat."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -982,6 +994,12 @@ msgstr "FIÓKOK EZEN A SZÁMÍTÓGÉPEN"
 #, fuzzy
 msgid "AM"
 msgstr "de."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "API key"
+msgstr "API-kulcs"
 
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
@@ -1810,6 +1828,12 @@ msgstr "Egy csere szerver vagy IMAP?"
 #, fuzzy
 msgid "An HTML signature file is at most 64 KB."
 msgstr "A HTML aláírásfájl legfeljebb 64 KB lehet."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "An OpenAI-compatible service's address, ending in /v1 for most (for example https://api.openai.com/v1)."
+msgstr "Egy OpenAI-kompatibilis szolgáltatás címe, a legtöbbnél /v1 végződéssel (például https://api.openai.com/v1)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -5951,6 +5975,12 @@ msgid "Drafts"
 msgstr "Piszkozatok"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Drafts aren't translated."
+msgstr "A piszkozatok nem fordíthatók."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -7181,7 +7211,7 @@ msgid "For now, your automatic replies aren't changed: {error}"
 msgstr "Egyelőre az automatikus válaszok nem módosulnak: {error}"
 
 #. interface
-#: crates/ui-egui/src/ews_setup.rs
+#: crates/ui-egui/src/ews_setup.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Forget"
 msgstr "Felejtsd el."
@@ -7191,6 +7221,12 @@ msgstr "Felejtsd el."
 #, fuzzy
 msgid "Forget Downloaded Calendar and Contacts"
 msgstr "Felejtsd el a letöltött naptárt és a kapcsolatfelvételeket"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Forget Translation API Key"
+msgstr "Fordítási API-kulcs elfelejtése"
 
 #. command label
 #: crates/engine/src/cmd/account.rs
@@ -9345,6 +9381,12 @@ msgid "Keep on the server of {address}"
 msgstr "Tárolás a fiók kiszolgálóján: {address}"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Keep the key in the system's credential store, under this service's address."
+msgstr "A kulcsot a rendszer hitelesítőadat-tárolójában, e szolgáltatás címe alatt őrizze meg."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "Keep the notes and journal entries"
@@ -11127,6 +11169,12 @@ msgstr "Kis méret"
 #, fuzzy
 msgid "Mobile"
 msgstr "Mobil"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Model"
+msgstr "Modell"
 
 #. ribbon location
 #: crates/ui-egui/src/lib.rs
@@ -13490,6 +13538,12 @@ msgstr "A jóváhagyás csak erre a tanúsítványra és erre a fiókra vonatkoz
 msgid "Only this event is changed, not the series."
 msgstr "Csak ez az esemény módosul, a sorozat nem."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Only this message's headers are here; open it in full first."
+msgstr "Ebből az üzenetből csak a fejlécek vannak itt; előbb nyissa meg teljesen."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt
 #, fuzzy
@@ -13655,6 +13709,12 @@ msgstr "Megosztott naptár megnyitása…"
 #, fuzzy
 msgid "Open a mailbox of your organisation that you were given Full Access to, such as a team's, under this account"
 msgstr "Ezzel a fiókkal megnyithat egy szervezeti postafiókot, például a csapatáét, ha teljes hozzáférést kapott hozzá"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Open a message to translate it."
+msgstr "Nyisson meg egy üzenetet a fordításához."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13903,7 +13963,7 @@ msgid "Optional"
 msgstr "Opcionális"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Options"
 msgstr "Beállítások"
@@ -14279,6 +14339,12 @@ msgstr "Illessze be vagy írja be az aláírás HTML-kódját"
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "A Beillesztés nem fogad paramétert: oda teszi a másoltat vagy kivágottat, ahol időpont van kiválasztva"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Paste the key"
+msgstr "Illessze be a kulcsot"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -15493,6 +15559,12 @@ msgid "Remove the delay"
 msgstr "Késleltetés eltávolítása"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Remove the key saved for this service's address from the system's credential store."
+msgstr "Távolítsa el a rendszer hitelesítőadat-tárolójából az e szolgáltatás címéhez mentett kulcsot."
+
+#. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
@@ -16172,7 +16244,7 @@ msgid "Saturday"
 msgstr "szombat"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Save"
 msgstr "Mentés"
@@ -16309,6 +16381,12 @@ msgstr "Elküldött elem mentése ide"
 msgid "Save Signature"
 msgstr "Aláírás mentése"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Save Translation API Key"
+msgstr "Fordítási API-kulcs mentése"
+
 #. command label, interface
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
@@ -16381,6 +16459,12 @@ msgstr "Mielőtt Google-bejelentkezésre vált, mentse vagy vesse el a fiók mó
 msgid "Save out"
 msgstr "Mentés"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Save the translation service's API key in File › Options first."
+msgstr "Előbb mentse el a fordítási szolgáltatás API-kulcsát a Fájl › Beállítások alatt."
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -16398,6 +16482,12 @@ msgstr "Mentés a Fájlokba"
 #, fuzzy
 msgid "Saved Text"
 msgstr "Mentett szöveg"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Saved in the system's credential store."
+msgstr "A rendszer hitelesítőadat-tárolójában mentve."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17293,6 +17383,12 @@ msgstr "Küldés…"
 msgid "Sends the report to the MailCraft team, as this window shows it."
 msgstr "Elküldi a jelentést a MailCraft csapatnak, ahogy az ablak mutatja."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Sends this message's subject and text, once, to the translation service set in File › Options, over HTTPS. The answer is shown here as plain text; nothing else is sent, and no translation is asked for by itself."
+msgstr "Egyszer elküldi az üzenet tárgyát és szövegét a Fájl › Beállítások alatt megadott fordítási szolgáltatásnak, HTTPS-en. A válasz itt egyszerű szövegként jelenik meg; semmi más nem kerül elküldésre, és semmilyen fordítás nem indul magától."
+
 #. name
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -17454,6 +17550,18 @@ msgstr "Beállítás alapértelmezettként"
 #, fuzzy
 msgid "Set importance"
 msgstr "Fontosság beállítása"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address and model in File › Options first."
+msgstr "Előbb állítsa be a fordítási szolgáltatás címét és modelljét a Fájl › Beállítások alatt."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address first."
+msgstr "Előbb állítsa be a fordítási szolgáltatás címét."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -17702,6 +17810,12 @@ msgstr "Online archívum megjelenítése"
 #, fuzzy
 msgid "Show Only This Calendar"
 msgstr "Csak a naptár megjelenítése"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Show Original"
+msgstr "Eredeti megjelenítése"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/nav.rs
@@ -19458,6 +19572,12 @@ msgid "That isn't a GitHub username: letters, digits and single hyphens, 39 at m
 msgstr "Ez nem egy GitHub felhasználónév: betűk, számjegyek és egyetlen kötőjelek, legfeljebb 39. Hagyja üresen a dobozt, ha nincs."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That isn't a key the service could have given: it has characters a key can't, or it is too long."
+msgstr "Ez nem lehet olyan kulcs, amit a szolgáltatás adott: olyan karaktereket tartalmaz, amelyeket egy kulcs nem tartalmazhat, vagy túl hosszú."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "That isn't the password of this file."
@@ -19474,6 +19594,12 @@ msgstr "Az a kulcs már a kártyán van."
 #, fuzzy
 msgid "That key wasn't taken: the keys kept for this recipient changed. Press Send again to see them."
 msgstr "Ez a kulcs nem lett elfogadva: a címzetthez tárolt kulcsok megváltoztak. Nyomja meg újra a Küldés gombot, hogy lássa őket."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That message isn't here any more."
+msgstr "Az az üzenet már nincs itt."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -19692,16 +19818,46 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "A fiók kiszolgálója a meghívó elküldésekor hozza létre az értekezletet, és visszaküldi a csatlakozási hivatkozást."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't carry a user name."
+msgstr "A cím nem tartalmazhat felhasználónevet."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't have spaces."
+msgstr "A cím nem tartalmazhat szóközöket."
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
 msgstr "A cím nem vezet naptárakhoz vagy névjegyekhez. Ellenőrizze a Változás… alatt."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address has no server name."
+msgstr "A címnek nincs kiszolgálóneve."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address is too long."
+msgstr "A cím túl hosszú."
+
+#. interface
 #: crates/ui-egui/src/check_names.rs
 #, fuzzy
 msgid "The address list has more people of that name than it shows: type more of it to find one not listed."
 msgstr "A címlista több ilyen nevű személyt tartalmaz, mint amennyit megjelenít: írjon be többet a névből, hogy a nem listázottakat is megtalálja."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address must begin with https://."
+msgstr "A címnek https:// kezdettel kell lennie."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs
@@ -20351,6 +20507,12 @@ msgstr "A bejövő levelező szerver nem egy gazdanév (betűk, számjegyek, pon
 msgid "The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License 1.1). Every icon is drawn in code and is original work. No artwork, fonts or text from other mail programs are included."
 msgstr "A felület betűtípusok Inter, Source Sans 3 és JetBrains Mono (SIL Open Font License 1.1). Minden ikon kódolva van és eredeti munka. Nincs benne semmilyen műalkotás, betűtípus vagy szöveg más levelezőprogramokból."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The interface language"
+msgstr "A felület nyelve"
+
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
@@ -20364,10 +20526,22 @@ msgid "The kept contact is always merged"
 msgstr "A kapcsolat mindig összeolvad"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key couldn't be kept in the system's credential store."
+msgstr "A kulcsot nem sikerült megőrizni a rendszer hitelesítőadat-tárolójában."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "The key couldn't be removed from the system's credential store."
 msgstr "A kulcsot nem lehetett eltávolítani a rendszer hitelkártyáiból."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is forgotten."
+msgstr "A kulcs elfelejtve."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -20382,6 +20556,12 @@ msgid "The key is not marked as verified."
 msgstr "A kulcs nincs jelölve hitelesítve."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is only ever kept in the system's credential store, never in MailCraft's settings."
+msgstr "A kulcs csak a rendszer hitelesítőadat-tárolójában marad meg, a MailCraft beállításaiban soha."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "The key that made it isn't one that may sign."
@@ -20392,6 +20572,18 @@ msgstr "A kulcs, ami ezt tette, nem lehet, hogy aláírja."
 #, fuzzy
 msgid "The key was removed from this computer."
 msgstr "A kulcsot eltávolították a számítógépről."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language to translate into; empty uses the interface language's own name."
+msgstr "A célnyelv; üresen a felület nyelvének saját nevét használja."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language's name is too long."
+msgstr "A nyelv neve túl hosszú."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -20644,6 +20836,18 @@ msgstr "Az üzeneteket nem sikerült nyomtatáshoz tördelni."
 #, fuzzy
 msgid "The messages of the folder in view, as .mbox"
 msgstr "Az aktuális mappa üzenetei .mbox formátumban"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model the service translates with, as its documentation names it (for example gpt-4o-mini)."
+msgstr "A modell, amellyel a szolgáltatás fordít, ahogy a dokumentációja nevezi (például gpt-4o-mini)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model's name is too long."
+msgstr "A modell neve túl hosszú."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -21644,6 +21848,12 @@ msgid "The system's credential store"
 msgstr "A rendszer hiteles boltja."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The system's credential store couldn't give the translation service's key back."
+msgstr "A rendszer hitelesítőadat-tárolója nem tudta visszaadni a fordítási szolgáltatás kulcsát."
+
+#. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "The system's credential store is locked, or unlocking it was refused"
@@ -21708,6 +21918,36 @@ msgstr "A feladatok nem vihetők be: {error}"
 #, fuzzy
 msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "A küldött feladatok nem voltak megjegyezve: {error}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service answered {status}."
+msgstr "A fordítási szolgáltatás válasza: {status}."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service couldn't be reached."
+msgstr "A fordítási szolgáltatás nem érhető el."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's address must begin with https:// (http:// only for a service on this computer)."
+msgstr "A fordítási szolgáltatás címének https:// kezdettel kell lennie (http:// csak az ezen a számítógépen futó szolgáltatás esetén)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's answer didn't hold a translation."
+msgstr "A fordítási szolgáltatás válasza nem tartalmazott fordítást."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's certificate isn't one this computer trusts."
+msgstr "A fordítási szolgáltatás tanúsítványát ez a számítógép nem bízik meg."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22264,6 +22504,12 @@ msgid "This computer doesn't trust the certificate the server at {host} shows. I
 msgstr "A számítógép nem bízik a(z) {host} kiszolgáló tanúsítványában. Ha ez a szervezete kiszolgálója, elfogadhatja ezt a tanúsítványt ehhez a fiókhoz."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This computer has no credential store to keep the key in."
+msgstr "Ezen a számítógépen nincs hitelesítőadat-tároló a kulcs megőrzéséhez."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
@@ -22736,6 +22982,12 @@ msgstr[0] "Ennek a levélnek több címzettje van, mint amennyit a MailCraft ell
 msgstr[1] "Ennek a levélnek több címzettje van, mint amennyit a MailCraft ellenőriz: csak az első {n} címzettet vizsgálta meg."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message has no text to translate."
+msgstr "Ennek az üzenetnek nincs fordítanivaló szövege."
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This message has no text."
@@ -22776,6 +23028,12 @@ msgstr "Ez a levél olyan módon van titkosítva, amelyet a MailCraft még nem t
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Ez az üzenet a Levélszemét mappában van: leiratkozás helyett törölje."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message is too long to translate."
+msgstr "Ez az üzenet túl hosszú a fordításhoz."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -22954,6 +23212,12 @@ msgstr "Ez a szabály nem tartható a szerveren: {why}. Ezen a számítógépen 
 #, fuzzy
 msgid "This series is still on its way to the account's server. Change one of its days once it is there (in a moment)."
 msgstr "A sorozat még nem érkezett meg a fiók kiszolgálójára. Egy kis idő múlva módosíthatja valamelyik előfordulását."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This setting has a character that can't be used here."
+msgstr "Ez a beállítás olyan karaktert tartalmaz, amely itt nem használható."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -23345,11 +23609,53 @@ msgstr "Teljes méret"
 msgid "Tracking"
 msgstr "Nyomon követés"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
+#. command label, interface, ribbon
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Translate"
 msgstr "Fordítás"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translate into"
+msgstr "Fordítás erre:"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translated into {language}"
+msgstr "{language} nyelvre fordítva"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating a message is available in the desktop app."
+msgstr "Az üzenet fordítása az asztali alkalmazásban érhető el."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating…"
+msgstr "Fordítás…"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation"
+msgstr "Fordítás"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Translation Settings"
+msgstr "Fordítási beállítások"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation service"
+msgstr "Fordítási szolgáltatás"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -23470,6 +23776,12 @@ msgstr "Típus"
 #, fuzzy
 msgid "Type a name in the search box to search the organisation's address list"
 msgstr "Írjon be egy nevet a keresőmezőbe a szervezet címlistájában való kereséshez"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Type the key first."
+msgstr "Előbb írja be a kulcsot."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

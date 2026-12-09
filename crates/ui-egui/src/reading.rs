@@ -301,6 +301,13 @@ pub fn show_message(app: &mut MailApp, ui: &mut Ui, m: &Arc<Message>, place: Pla
             });
         });
     }
+    // The owner asked for this message to be translated: the translation takes the body's place,
+    // and the bar above it says into which language and offers the original back ([`translation`]).
+    if crate::translation::bar(app, ui, m, place) {
+        crate::translation::view(app, ui, m, place);
+        select::settle(app, ui, place);
+        return;
+    }
     // The body gets the part of the pane that can be seen, whatever was laid out above it: a
     // header too wide for a narrow pane must not make the text run out of sight with it.
     let room = ui.available_rect_before_wrap().intersect(ui.clip_rect());
@@ -507,6 +514,8 @@ pub(crate) fn tick(app: &mut MailApp, ctx: &egui::Context) {
     let_go_of_quotes(app, ctx);
     remote::tick(app, ctx);
     encrypted::tick(app, ctx);
+    // The translation asked for on the owner's click, when the host brings its answer.
+    crate::translation::poll(app);
     app.forget_unopened_layouts(ctx);
 }
 

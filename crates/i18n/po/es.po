@@ -669,6 +669,12 @@ msgid "A file dialog is already open."
 msgstr "Ya hay un cuadro de diálogo de archivos abierto."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A key belongs to the service's address: changing the address forgets it. The key and the translation are kept in memory, and neither is ever written to the settings or the logs."
+msgstr "Una clave pertenece a la dirección del servicio: cambiar la dirección la olvida. La clave y la traducción se mantienen en memoria y nunca se escriben en la configuración ni en los registros."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -780,6 +786,12 @@ msgstr "Un mensaje que pide la baja sale de {from} hacia {to}, por su Bandeja de
 #, fuzzy
 msgid "A message to somebody who has no Public key goes as it is, and the window says so before Send."
 msgstr "Un mensaje para alguien sin clave pública sale tal cual, y la ventana lo avisa antes de Enviar."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A message's subject and text go to the service only when you press Translate on it, over HTTPS. Nothing is translated by itself, and an agent can't translate."
+msgstr "El asunto y el texto de un mensaje solo van al servicio cuando pulsas Traducir, mediante HTTPS. Nada se traduce solo, y un agente no puede traducir."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -978,6 +990,12 @@ msgstr "CUENTAS EN ESTA COMPUTADORA"
 #, fuzzy
 msgid "AM"
 msgstr "a. m."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "API key"
+msgstr "Clave de API"
 
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
@@ -1808,6 +1826,12 @@ msgstr "¿Un servidor Exchange o IMAP?"
 #, fuzzy
 msgid "An HTML signature file is at most 64 KB."
 msgstr "Un archivo de firma HTML ocupa como máximo 64 KB."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "An OpenAI-compatible service's address, ending in /v1 for most (for example https://api.openai.com/v1)."
+msgstr "La dirección de un servicio compatible con OpenAI; en la mayoría termina en /v1 (por ejemplo, https://api.openai.com/v1)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -5955,6 +5979,12 @@ msgid "Drafts"
 msgstr "Borradores"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Drafts aren't translated."
+msgstr "Los borradores no se traducen."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -7191,7 +7221,7 @@ msgid "For now, your automatic replies aren't changed: {error}"
 msgstr "Por ahora, sus respuestas automáticas no se cambian: {error}"
 
 #. interface
-#: crates/ui-egui/src/ews_setup.rs
+#: crates/ui-egui/src/ews_setup.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Forget"
 msgstr "Olvidar"
@@ -7201,6 +7231,12 @@ msgstr "Olvidar"
 #, fuzzy
 msgid "Forget Downloaded Calendar and Contacts"
 msgstr "Olvidar calendario y contactos descargados"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Forget Translation API Key"
+msgstr "Olvidar la clave de API de traducción"
 
 #. command label
 #: crates/engine/src/cmd/account.rs
@@ -9350,6 +9386,12 @@ msgid "Keep on the server of {address}"
 msgstr "Guardar en el servidor de {address}"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Keep the key in the system's credential store, under this service's address."
+msgstr "Guardar la clave en el almacén de credenciales del sistema, bajo la dirección de este servicio."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "Keep the notes and journal entries"
@@ -11131,6 +11173,12 @@ msgstr "Minimizar"
 #, fuzzy
 msgid "Mobile"
 msgstr "Móvil"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Model"
+msgstr "Modelo"
 
 #. ribbon location
 #: crates/ui-egui/src/lib.rs
@@ -13498,6 +13546,12 @@ msgstr "Solo se confía en este certificado, y solo para esta cuenta. Si el serv
 msgid "Only this event is changed, not the series."
 msgstr "Solo se cambia este evento, no la serie."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Only this message's headers are here; open it in full first."
+msgstr "De este mensaje solo están aquí las cabeceras; ábrelo entero primero."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt
 #, fuzzy
@@ -13663,6 +13717,12 @@ msgstr "Abrir calendario compartido…"
 #, fuzzy
 msgid "Open a mailbox of your organisation that you were given Full Access to, such as a team's, under this account"
 msgstr "Abrir en esta cuenta un buzón de su organización al que se le haya dado Acceso total, como el de un equipo"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Open a message to translate it."
+msgstr "Abre un mensaje para traducirlo."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13911,7 +13971,7 @@ msgid "Optional"
 msgstr "Opcionales"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Options"
 msgstr "Opciones"
@@ -14287,6 +14347,12 @@ msgstr "Pegue o escriba el HTML de la firma"
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "Pegar no admite parámetros: pone lo que se copió o cortó donde se ha elegido una hora"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Paste the key"
+msgstr "Pega la clave"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -15502,6 +15568,12 @@ msgid "Remove the delay"
 msgstr "Quitar el retraso"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Remove the key saved for this service's address from the system's credential store."
+msgstr "Quitar del almacén de credenciales del sistema la clave guardada para la dirección de este servicio."
+
+#. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
@@ -16183,7 +16255,7 @@ msgid "Saturday"
 msgstr "sábado"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Save"
 msgstr "Guardar"
@@ -16320,6 +16392,12 @@ msgstr "Guardar elemento enviado en"
 msgid "Save Signature"
 msgstr "Guardar firma"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Save Translation API Key"
+msgstr "Guardar la clave de API de traducción"
+
 #. command label, interface
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
@@ -16390,6 +16468,12 @@ msgstr "Guarde o descarte los cambios de esta cuenta antes de cambiar al inicio 
 msgid "Save out"
 msgstr "Extraer"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Save the translation service's API key in File › Options first."
+msgstr "Guarda primero la clave de API del servicio de traducción en Archivo › Opciones."
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -16407,6 +16491,12 @@ msgstr "Guardar en Archivos"
 #, fuzzy
 msgid "Saved Text"
 msgstr "Texto guardado"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Saved in the system's credential store."
+msgstr "Guardada en el almacén de credenciales del sistema."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17304,6 +17394,12 @@ msgstr "Enviando…"
 msgid "Sends the report to the MailCraft team, as this window shows it."
 msgstr "Envía el informe al equipo de MailCraft, tal como lo muestra esta ventana."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Sends this message's subject and text, once, to the translation service set in File › Options, over HTTPS. The answer is shown here as plain text; nothing else is sent, and no translation is asked for by itself."
+msgstr "Envía una vez el asunto y el texto de este mensaje al servicio de traducción configurado en Archivo › Opciones, mediante HTTPS. La respuesta se muestra aquí como texto sin formato; no se envía nada más y ninguna traducción se pide por sí sola."
+
 #. name
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -17465,6 +17561,18 @@ msgstr "Establecer como predeterminada"
 #, fuzzy
 msgid "Set importance"
 msgstr "Establecer importancia"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address and model in File › Options first."
+msgstr "Configura primero la dirección y el modelo del servicio de traducción en Archivo › Opciones."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address first."
+msgstr "Configura primero la dirección del servicio de traducción."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -17714,6 +17822,12 @@ msgstr "Mostrar archivo en línea"
 #, fuzzy
 msgid "Show Only This Calendar"
 msgstr "Mostrar solo este calendario"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Show Original"
+msgstr "Mostrar original"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/nav.rs
@@ -19465,6 +19579,12 @@ msgid "That isn't a GitHub username: letters, digits and single hyphens, 39 at m
 msgstr "Ese no es un nombre de usuario de GitHub: letras, dígitos y guiones simples, 39 como máximo. Deje el cuadro vacío si no tiene."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That isn't a key the service could have given: it has characters a key can't, or it is too long."
+msgstr "Eso no es una clave que el servicio pudiera haber dado: contiene caracteres que una clave no puede tener, o es demasiado larga."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "That isn't the password of this file."
@@ -19481,6 +19601,12 @@ msgstr "Esa clave ya está en la tarjeta"
 #, fuzzy
 msgid "That key wasn't taken: the keys kept for this recipient changed. Press Send again to see them."
 msgstr "No se aceptó esa clave: las claves guardadas para este destinatario han cambiado. Pulse Enviar de nuevo para verlas."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That message isn't here any more."
+msgstr "Ese mensaje ya no está aquí."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -19699,16 +19825,46 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "El servidor de la cuenta la crea cuando se envía la reunión; el vínculo para unirse llega con ella."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't carry a user name."
+msgstr "La dirección no puede llevar un nombre de usuario."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't have spaces."
+msgstr "La dirección no puede tener espacios."
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
 msgstr "La dirección no lleva a calendarios ni contactos. Compruébela en Cambiar…."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address has no server name."
+msgstr "La dirección no tiene nombre de servidor."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address is too long."
+msgstr "La dirección es demasiado larga."
+
+#. interface
 #: crates/ui-egui/src/check_names.rs
 #, fuzzy
 msgid "The address list has more people of that name than it shows: type more of it to find one not listed."
 msgstr "La lista de direcciones tiene más personas con ese nombre de las que muestra: escriba más del nombre para encontrar a alguien que no aparece."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address must begin with https://."
+msgstr "La dirección debe empezar por https://."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs
@@ -20358,6 +20514,12 @@ msgstr "El servidor de correo entrante no es un nombre de host (letras, dígitos
 msgid "The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License 1.1). Every icon is drawn in code and is original work. No artwork, fonts or text from other mail programs are included."
 msgstr "Las fuentes de la interfaz son Inter, Source Sans 3 y JetBrains Mono (SIL Open Font License 1.1). Todos los iconos se dibujan con código y son obra original. No se incluyen ilustraciones, fuentes ni textos de otros programas de correo."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The interface language"
+msgstr "El idioma de la interfaz"
+
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
@@ -20371,10 +20533,22 @@ msgid "The kept contact is always merged"
 msgstr "El contacto conservado siempre se combina"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key couldn't be kept in the system's credential store."
+msgstr "La clave no se pudo guardar en el almacén de credenciales del sistema."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "The key couldn't be removed from the system's credential store."
 msgstr "No se pudo quitar la clave del almacén de credenciales del sistema."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is forgotten."
+msgstr "La clave se ha olvidado."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -20389,6 +20563,12 @@ msgid "The key is not marked as verified."
 msgstr "La clave no está marcada como verificada."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is only ever kept in the system's credential store, never in MailCraft's settings."
+msgstr "La clave solo se guarda en el almacén de credenciales del sistema, nunca en la configuración de MailCraft."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "The key that made it isn't one that may sign."
@@ -20399,6 +20579,18 @@ msgstr "La clave que lo creó no es una que pueda firmar."
 #, fuzzy
 msgid "The key was removed from this computer."
 msgstr "La clave se quitó de este equipo."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language to translate into; empty uses the interface language's own name."
+msgstr "El idioma al que traducir; vacío usa el nombre del idioma de la interfaz."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language's name is too long."
+msgstr "El nombre del idioma es demasiado largo."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -20651,6 +20843,18 @@ msgstr "No se pudieron componer los mensajes para imprimir."
 #, fuzzy
 msgid "The messages of the folder in view, as .mbox"
 msgstr "Los mensajes de la carpeta mostrada, como .mbox"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model the service translates with, as its documentation names it (for example gpt-4o-mini)."
+msgstr "El modelo con el que traduce el servicio, tal como lo nombra su documentación (por ejemplo, gpt-4o-mini)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model's name is too long."
+msgstr "El nombre del modelo es demasiado largo."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -21650,6 +21854,12 @@ msgid "The system's credential store"
 msgstr "El almacén de credenciales del sistema"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The system's credential store couldn't give the translation service's key back."
+msgstr "El almacén de credenciales del sistema no pudo devolver la clave del servicio de traducción."
+
+#. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "The system's credential store is locked, or unlocking it was refused"
@@ -21714,6 +21924,36 @@ msgstr "No se pudieron incorporar las tareas pendientes: {error}"
 #, fuzzy
 msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "No se pudieron anotar las tareas pendientes enviadas: {error}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service answered {status}."
+msgstr "El servicio de traducción respondió {status}."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service couldn't be reached."
+msgstr "No se pudo contactar con el servicio de traducción."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's address must begin with https:// (http:// only for a service on this computer)."
+msgstr "La dirección del servicio de traducción debe empezar por https:// (http:// solo para un servicio en este equipo)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's answer didn't hold a translation."
+msgstr "La respuesta del servicio de traducción no contenía una traducción."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's certificate isn't one this computer trusts."
+msgstr "El certificado del servicio de traducción no es de confianza para este equipo."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22270,6 +22510,12 @@ msgid "This computer doesn't trust the certificate the server at {host} shows. I
 msgstr "Este equipo no confía en el certificado que muestra el servidor en {host}. Si es el servidor de su organización, puede confiar en este certificado para esta cuenta."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This computer has no credential store to keep the key in."
+msgstr "Este equipo no tiene un almacén de credenciales donde guardar la clave."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
@@ -22742,6 +22988,12 @@ msgstr[0] "Este mensaje tiene más destinatarios de los que MailCraft comprueba:
 msgstr[1] "Este mensaje tiene más destinatarios de los que MailCraft comprueba: solo se examinaron los primeros {n}."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message has no text to translate."
+msgstr "Este mensaje no tiene texto que traducir."
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This message has no text."
@@ -22782,6 +23034,12 @@ msgstr "Este mensaje está cifrado de una forma que MailCraft aún no puede abri
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "Este mensaje está en Correo no deseado: elimínelo en lugar de darse de baja."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message is too long to translate."
+msgstr "Este mensaje es demasiado largo para traducirlo."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -22960,6 +23218,12 @@ msgstr "Esta regla no se puede guardar en el servidor: {why}. Se ejecuta en este
 #, fuzzy
 msgid "This series is still on its way to the account's server. Change one of its days once it is there (in a moment)."
 msgstr "Esta serie sigue en camino al servidor de la cuenta. Cambie uno de sus días cuando esté allí (en un momento)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This setting has a character that can't be used here."
+msgstr "Esta opción tiene un carácter que no se puede usar aquí."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -23353,11 +23617,53 @@ msgstr "Tamaño total"
 msgid "Tracking"
 msgstr "Seguimiento"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
+#. command label, interface, ribbon
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Translate"
 msgstr "Traducir"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translate into"
+msgstr "Traducir a"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translated into {language}"
+msgstr "Traducido a {language}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating a message is available in the desktop app."
+msgstr "Traducir un mensaje está disponible en la aplicación de escritorio."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating…"
+msgstr "Traduciendo…"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation"
+msgstr "Traducción"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Translation Settings"
+msgstr "Configuración de traducción"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation service"
+msgstr "Servicio de traducción"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -23478,6 +23784,12 @@ msgstr "Escribir"
 #, fuzzy
 msgid "Type a name in the search box to search the organisation's address list"
 msgstr "Escriba un nombre en el cuadro de búsqueda para buscar en la lista de direcciones de la organización"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Type the key first."
+msgstr "Escribe primero la clave."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

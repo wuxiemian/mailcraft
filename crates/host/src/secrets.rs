@@ -175,3 +175,14 @@ pub fn secret_key(kind: &str, a: &mailcraft_model::Account) -> String {
         format!("{kind}:{address}|imap={}|smtp={}", server(&a.incoming), server(&a.outgoing))
     }
 }
+
+/// What a translation service's API key is kept under in the credential store.
+pub const TRANSLATION_API_KEY: &str = "translation-api-key";
+
+/// The name a translation service's API key is kept under: bound to the service's address as it
+/// is written in File › Options, so that a key saved for one service is never sent to another.
+/// `None` when no address is set.
+pub fn translation_secret_key(endpoint: &str) -> Option<String> {
+    let endpoint = endpoint.trim().trim_end_matches('/');
+    (!endpoint.is_empty()).then(|| format!("{TRANSLATION_API_KEY}:{endpoint}"))
+}

@@ -673,6 +673,12 @@ msgid "A file dialog is already open."
 msgstr "Pogovorno okno za datoteko je že odprto."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A key belongs to the service's address: changing the address forgets it. The key and the translation are kept in memory, and neither is ever written to the settings or the logs."
+msgstr "Ključ pripada naslovu storitve: sprememba naslova ga pozabi. Ključ in prevod ostaneta v pomnilniku in se nikoli ne zapišeta v nastavitve ali dnevnike."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -785,6 +791,12 @@ msgstr "Sporočilo s prošnjo za odjavo gre od {from} za {to}, prek vaše mape O
 #, fuzzy
 msgid "A message to somebody who has no Public key goes as it is, and the window says so before Send."
 msgstr "Sporočilo osebi brez javnega ključa odide tako, kot je, okno pa na to opozori pred Pošlji."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A message's subject and text go to the service only when you press Translate on it, over HTTPS. Nothing is translated by itself, and an agent can't translate."
+msgstr "Zadeva in besedilo sporočila gresta v storitev le, ko pritisnete Prevedi, po HTTPS. Nič se ne prevede samo in agent ne more prevajati."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -983,6 +995,12 @@ msgstr "RAČUNI NA TEM RAČUNALNIKU"
 #, fuzzy
 msgid "AM"
 msgstr "AM"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "API key"
+msgstr "Ključ API"
 
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
@@ -1813,6 +1831,12 @@ msgstr "Strežnik Exchange ali IMAP?"
 #, fuzzy
 msgid "An HTML signature file is at most 64 KB."
 msgstr "Datoteka s podpisom HTML je lahko velika največ 64 KB."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "An OpenAI-compatible service's address, ending in /v1 for most (for example https://api.openai.com/v1)."
+msgstr "Naslov storitve, združljive z OpenAI, pri večini se konča z /v1 (na primer https://api.openai.com/v1)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -5974,6 +5998,12 @@ msgid "Drafts"
 msgstr "Osnutki"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Drafts aren't translated."
+msgstr "Osnutki se ne prevajajo."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -7228,7 +7258,7 @@ msgid "For now, your automatic replies aren't changed: {error}"
 msgstr "Za zdaj se vaši samodejni odgovori ne spremenijo: {error}"
 
 #. interface
-#: crates/ui-egui/src/ews_setup.rs
+#: crates/ui-egui/src/ews_setup.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Forget"
 msgstr "Pozabi"
@@ -7238,6 +7268,12 @@ msgstr "Pozabi"
 #, fuzzy
 msgid "Forget Downloaded Calendar and Contacts"
 msgstr "Pozabi preneseni koledar in stike"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Forget Translation API Key"
+msgstr "Pozabi ključ API za prevajanje"
 
 #. command label
 #: crates/engine/src/cmd/account.rs
@@ -9406,6 +9442,12 @@ msgid "Keep on the server of {address}"
 msgstr "Obdrži na strežniku {address}"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Keep the key in the system's credential store, under this service's address."
+msgstr "Ključ hranite v shrambi poverilnic sistema, pod naslovom te storitve."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "Keep the notes and journal entries"
@@ -11192,6 +11234,12 @@ msgstr "Pomanjšaj"
 #, fuzzy
 msgid "Mobile"
 msgstr "Mobilni"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Model"
+msgstr "Model"
 
 #. ribbon location
 #: crates/ui-egui/src/lib.rs
@@ -13563,6 +13611,12 @@ msgstr "Zaupanja vredno je samo to potrdilo in samo za ta račun. Če strežnik 
 msgid "Only this event is changed, not the series."
 msgstr "Spremeni se samo ta dogodek, ne niz."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Only this message's headers are here; open it in full first."
+msgstr "Od tega sporočila so tu samo glave; najprej ga odprite v celoti."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt
 #, fuzzy
@@ -13728,6 +13782,12 @@ msgstr "Odpri koledar v skupni rabi…"
 #, fuzzy
 msgid "Open a mailbox of your organisation that you were given Full Access to, such as a team's, under this account"
 msgstr "V tem računu odprite nabiralnik vaše organizacije, do katerega imate poln dostop, na primer nabiralnik ekipe"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Open a message to translate it."
+msgstr "Odprite sporočilo, da ga prevedete."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13976,7 +14036,7 @@ msgid "Optional"
 msgstr "Neobvezno"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Options"
 msgstr "Možnosti"
@@ -14352,6 +14412,12 @@ msgstr "Prilepite ali vpišite HTML podpisa"
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "Prilepi ne sprejme parametrov: vstavi kopirano ali izrezano tja, kjer je izbran čas"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Paste the key"
+msgstr "Prilepite ključ"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -15572,6 +15638,12 @@ msgid "Remove the delay"
 msgstr "Odstrani zakasnitev"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Remove the key saved for this service's address from the system's credential store."
+msgstr "Iz shrambe poverilnic sistema odstranite ključ, shranjen za naslov te storitve."
+
+#. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
@@ -16253,7 +16325,7 @@ msgid "Saturday"
 msgstr "sobota"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Save"
 msgstr "Shrani"
@@ -16390,6 +16462,12 @@ msgstr "Shrani poslani element v"
 msgid "Save Signature"
 msgstr "Shrani podpis"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Save Translation API Key"
+msgstr "Shrani ključ API za prevajanje"
+
 #. command label, interface
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
@@ -16462,6 +16540,12 @@ msgstr "Shranite ali zavrzite spremembe tega računa, preden preklopite na prija
 msgid "Save out"
 msgstr "Shrani navzven"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Save the translation service's API key in File › Options first."
+msgstr "Najprej shranite ključ API storitve prevajanja v Datoteka › Možnosti."
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -16479,6 +16563,12 @@ msgstr "Shrani v Datoteke"
 #, fuzzy
 msgid "Saved Text"
 msgstr "Shranjeno besedilo"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Saved in the system's credential store."
+msgstr "Shranjeno v shrambi poverilnic sistema."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17386,6 +17476,12 @@ msgstr "Pošiljanje…"
 msgid "Sends the report to the MailCraft team, as this window shows it."
 msgstr "Pošlje poročilo ekipi MailCraft, kot ga prikazuje to okno."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Sends this message's subject and text, once, to the translation service set in File › Options, over HTTPS. The answer is shown here as plain text; nothing else is sent, and no translation is asked for by itself."
+msgstr "Enkrat pošlje zadevo in besedilo tega sporočila storitvi prevajanja, nastavljeni v Datoteka › Možnosti, po HTTPS. Odgovor je tu prikazan kot golo besedilo; nič drugega se ne pošlje in noben prevod se ne zahteva sam."
+
 #. name
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -17547,6 +17643,18 @@ msgstr "Nastavi kot privzeto"
 #, fuzzy
 msgid "Set importance"
 msgstr "Nastavi pomembnost"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address and model in File › Options first."
+msgstr "Najprej nastavite naslov in model storitve prevajanja v Datoteka › Možnosti."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address first."
+msgstr "Najprej nastavite naslov storitve prevajanja."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -17797,6 +17905,12 @@ msgstr "Prikaži spletni arhiv"
 #, fuzzy
 msgid "Show Only This Calendar"
 msgstr "Pokaži samo ta koledar"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Show Original"
+msgstr "Prikaži izvirnik"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/nav.rs
@@ -19553,6 +19667,12 @@ msgid "That isn't a GitHub username: letters, digits and single hyphens, 39 at m
 msgstr "To ni uporabniško ime za GitHub: črke, števke in posamezni vezaji, največ 39. Če ga nimate, pustite polje prazno."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That isn't a key the service could have given: it has characters a key can't, or it is too long."
+msgstr "To ne more biti ključ, ki bi ga storitev dala: vsebuje znake, ki jih ključ ne more imeti, ali je predolg."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "That isn't the password of this file."
@@ -19569,6 +19689,12 @@ msgstr "Ta ključ je že na kartici"
 #, fuzzy
 msgid "That key wasn't taken: the keys kept for this recipient changed. Press Send again to see them."
 msgstr "Ta ključ ni bil sprejet: ključi, shranjeni za tega prejemnika, so se spremenili. Znova pritisnite Pošlji, da jih vidite."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That message isn't here any more."
+msgstr "Tega sporočila ni več tu."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -19787,16 +19913,46 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "Strežnik računa ga ustvari, ko je srečanje poslano; povezava za pridružitev se vrne skupaj z njim."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't carry a user name."
+msgstr "Naslov ne sme vsebovati uporabniškega imena."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't have spaces."
+msgstr "Naslov ne sme vsebovati presledkov."
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
 msgstr "Naslov ne vodi do koledarjev ali stikov. Preverite ga v Spremeni…."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address has no server name."
+msgstr "Naslov nima imena strežnika."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address is too long."
+msgstr "Naslov je predolg."
+
+#. interface
 #: crates/ui-egui/src/check_names.rs
 #, fuzzy
 msgid "The address list has more people of that name than it shows: type more of it to find one not listed."
 msgstr "Seznam naslovov ima več oseb s tem imenom, kot jih pokaže: vnesite več imena, da najdete koga, ki ni na seznamu."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address must begin with https://."
+msgstr "Naslov se mora začeti s https://."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs
@@ -20452,6 +20608,12 @@ msgstr "Strežnik za dohodno pošto ni ime gostitelja (črke, števke, pike in v
 msgid "The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License 1.1). Every icon is drawn in code and is original work. No artwork, fonts or text from other mail programs are included."
 msgstr "Pisave vmesnika so Inter, Source Sans 3 in JetBrains Mono (SIL Open Font License 1.1). Vsaka ikona je narisana v kodi in je izvirno delo. Ni vključene nobene grafike, pisav ali besedila iz drugih poštnih programov."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The interface language"
+msgstr "Jezik vmesnika"
+
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
@@ -20465,10 +20627,22 @@ msgid "The kept contact is always merged"
 msgstr "Ohranjeni stik se vedno združi"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key couldn't be kept in the system's credential store."
+msgstr "Ključa ni bilo mogoče shraniti v shrambo poverilnic sistema."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "The key couldn't be removed from the system's credential store."
 msgstr "Ključa ni bilo mogoče odstraniti iz sistemske shrambe poverilnic."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is forgotten."
+msgstr "Ključ je pozabljen."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -20483,6 +20657,12 @@ msgid "The key is not marked as verified."
 msgstr "Ključ ni označen kot preverjen."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is only ever kept in the system's credential store, never in MailCraft's settings."
+msgstr "Ključ se hrani samo v shrambi poverilnic sistema, nikoli v nastavitvah MailCraft."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "The key that made it isn't one that may sign."
@@ -20493,6 +20673,18 @@ msgstr "Ključ, ki ga je ustvaril, ni tak, ki sme podpisovati."
 #, fuzzy
 msgid "The key was removed from this computer."
 msgstr "Ključ je bil odstranjen s tega računalnika."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language to translate into; empty uses the interface language's own name."
+msgstr "Jezik prevoda; prazen uporabi ime jezika vmesnika."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language's name is too long."
+msgstr "Ime jezika je predolgo."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -20745,6 +20937,18 @@ msgstr "Sporočil ni bilo mogoče postaviti za tiskanje."
 #, fuzzy
 msgid "The messages of the folder in view, as .mbox"
 msgstr "Sporočila prikazane mape kot .mbox"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model the service translates with, as its documentation names it (for example gpt-4o-mini)."
+msgstr "Model, s katerim prevaja storitev, kot ga imenuje njena dokumentacija (na primer gpt-4o-mini)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model's name is too long."
+msgstr "Ime modela je predolgo."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -21759,6 +21963,12 @@ msgid "The system's credential store"
 msgstr "Sistemska shramba poverilnic"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The system's credential store couldn't give the translation service's key back."
+msgstr "Shramba poverilnic sistema ni mogla vrniti ključa storitve prevajanja."
+
+#. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "The system's credential store is locked, or unlocking it was refused"
@@ -21823,6 +22033,36 @@ msgstr "Opravil ni bilo mogoče naložiti: {error}"
 #, fuzzy
 msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "Poslanih opravil ni bilo mogoče zabeležiti: {error}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service answered {status}."
+msgstr "Storitev prevajanja je odgovorila {status}."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service couldn't be reached."
+msgstr "Storitve prevajanja ni bilo mogoče doseči."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's address must begin with https:// (http:// only for a service on this computer)."
+msgstr "Naslov storitve prevajanja se mora začeti s https:// (http:// samo za storitev na tem računalniku)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's answer didn't hold a translation."
+msgstr "Odgovor storitve prevajanja ni vseboval prevoda."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's certificate isn't one this computer trusts."
+msgstr "Temu računalniku potrdilo storitve prevajanja ni zaupanja vredno."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22381,6 +22621,12 @@ msgid "This computer doesn't trust the certificate the server at {host} shows. I
 msgstr "Ta računalnik ne zaupa potrdilu, ki ga kaže strežnik na {host}. Če je to strežnik vaše organizacije, lahko za ta račun zaupate samo temu potrdilu."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This computer has no credential store to keep the key in."
+msgstr "Ta računalnik nima shrambe poverilnic za shranjevanje ključa."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
@@ -22869,6 +23115,12 @@ msgstr[2] "To sporočilo ima več prejemnikov, kot jih MailCraft preveri: prever
 msgstr[3] "To sporočilo ima več prejemnikov, kot jih MailCraft preveri: preverjenih je bilo samo prvih {n}."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message has no text to translate."
+msgstr "To sporočilo nima besedila za prevajanje."
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This message has no text."
@@ -22909,6 +23161,12 @@ msgstr "To sporočilo je šifrirano na način, ki ga MailCraft še ne more odpre
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "To sporočilo je v mapi Neželena pošta: izbrišite ga, namesto da se odjavite."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message is too long to translate."
+msgstr "To sporočilo je predolgo za prevajanje."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -23091,6 +23349,12 @@ msgstr "Tega pravila ni mogoče hraniti na strežniku: {why}. Izvaja se v tem ra
 #, fuzzy
 msgid "This series is still on its way to the account's server. Change one of its days once it is there (in a moment)."
 msgstr "Ta niz je še na poti na strežnik računa. Spremenite enega od njegovih dni, ko bo tam (čez hip)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This setting has a character that can't be used here."
+msgstr "Ta nastavitev vsebuje znak, ki ga tu ni mogoče uporabiti."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -23484,11 +23748,53 @@ msgstr "Skupna velikost"
 msgid "Tracking"
 msgstr "Sledenje"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
+#. command label, interface, ribbon
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Translate"
 msgstr "Prevedi"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translate into"
+msgstr "Prevedi v"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translated into {language}"
+msgstr "Prevedeno v {language}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating a message is available in the desktop app."
+msgstr "Prevajanje sporočila je na voljo v namizni aplikaciji."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating…"
+msgstr "Prevajanje…"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation"
+msgstr "Prevajanje"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Translation Settings"
+msgstr "Nastavitve prevajanja"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation service"
+msgstr "Storitev prevajanja"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -23609,6 +23915,12 @@ msgstr "Vrsta"
 #, fuzzy
 msgid "Type a name in the search box to search the organisation's address list"
 msgstr "V iskalno polje vnesite ime, da preiščete seznam naslovov organizacije"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Type the key first."
+msgstr "Najprej vnesite ključ."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

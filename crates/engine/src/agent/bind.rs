@@ -180,7 +180,9 @@ pub fn object(id: &str) -> Option<Object> {
         // The custom dictionary (File › Options › Spelling).
         | "ui.dictionary.add"
         | "ui.dictionary.remove"
-        | "ui.dictionary.list" => Options,
+        | "ui.dictionary.list"
+        // The translation service (File › Options › Translation); its key is never an agent's.
+        | "ui.translateSettings" => Options,
         _ => return None,
     })
 }

@@ -135,6 +135,9 @@ mod system_locale;
 mod system_motion;
 #[cfg(test)]
 mod token_renew_flow;
+mod translate;
+#[cfg(test)]
+mod translate_tests;
 mod tray;
 #[cfg(test)]
 mod unconfirmed_flow;
@@ -1253,6 +1256,7 @@ fn services(
     let alert_ctx = ctx.clone();
     let autodiscover_ctx = ctx.clone();
     let (keys_ctx, keys_store) = (ctx.clone(), secrets::store());
+    let (translate_ctx, translate_store) = (ctx.clone(), secrets::store());
     let attachment_preview = attachment_render::service(&ctx);
     #[cfg(target_os = "linux")]
     let goa_ctx = ctx.clone();
@@ -1562,6 +1566,23 @@ fn services(
             let store = keys_store.clone();
             background(&keys_ctx, "own keys", move || own_keys::run(job, store))
         })),
+        // File › Options › Translation: the message being read translated through an
+        // OpenAI-compatible service, on a thread of its own. The key is read from the
+        // credential store there, never kept in the window.
+        translate: translate_store.map(|store| {
+            let service = move |job: mailcraft_ui_egui::translation::TranslateJob| {
+                let (store, ctx) = (store.clone(), translate_ctx.clone());
+                background(&ctx, "translation", move || translate::run(store.as_ref(), &job))
+            };
+            Box::new(service)
+                as Box<
+                    dyn Fn(
+                        mailcraft_ui_egui::translation::TranslateJob,
+                    ) -> std::sync::mpsc::Receiver<
+                        Result<mailcraft_ui_egui::translation::Translated, mailcraft_ui_egui::translation::TranslateError>,
+                    >,
+                >
+        }),
         // File › Info › Remove MailCraft's data from this computer (#177): the folders this
         // program works in, and no others. Not offered by a run that keeps nothing.
         data_wipe: prefs_enabled().then(|| {

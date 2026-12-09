@@ -382,6 +382,7 @@ mod theme_choice_tests;
 mod theme_classic_tests;
 #[cfg(test)]
 mod theme_dark_style_tests;
+pub mod translation;
 pub mod unconfirmed;
 #[cfg(test)]
 mod unified_restore_tests;
@@ -824,6 +825,11 @@ pub struct Services {
     /// Web: told the interface language's code (`en`) whenever it changes, for the page's
     /// `<html lang>`.
     pub on_language: Option<Box<dyn Fn(&str)>>,
+    /// Desktop: translating a message through the OpenAI-compatible service of File › Options ›
+    /// Translation ([`translation`]), on a background thread. The host sends the job's subject and
+    /// text over HTTPS with the key kept in the system's credential store, and returns what came
+    /// back; only the owner's own click asks. Absent in the browser and the tests.
+    pub translate: Option<Box<dyn Fn(translation::TranslateJob) -> Receiver<Result<translation::Translated, translation::TranslateError>>>>,
 }
 
 impl Services {
@@ -1257,6 +1263,14 @@ pub struct UiState {
     /// The public facts of the private keys imported in File › Options › Security (#30): never
     /// a key or a passphrase, which the system's credential store holds ([`own_keys`]).
     pub imported_keys: Vec<own_keys::ImportedKey>,
+    /// The translation service's address: an OpenAI-compatible API such as
+    /// `https://api.openai.com/v1`, or empty for no translation ([`translation`]). Its API key is
+    /// never here: the system's credential store holds it, under this address.
+    pub translate_endpoint: String,
+    /// The model that service translates with; empty for no translation.
+    pub translate_model: String,
+    /// The language to translate into; empty uses the interface language's own name.
+    pub translate_target: String,
 }
 
 /// A format from a newer version must not discard the rest of the owner's settings.
@@ -1341,6 +1355,9 @@ impl Default for UiState {
             alert_new_mail: true,
             alert_reminders: true,
             imported_keys: Vec::new(),
+            translate_endpoint: String::new(),
+            translate_model: String::new(),
+            translate_target: String::new(),
         }
     }
 }
@@ -1939,6 +1956,31 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "Meeting › Respond",
         r#"{"message"?: number (default: the selected message)} — asks the account's server for the days round the meeting a message invites to, when the calendar here doesn't have it yet"#,
     ),
+    (
+        "ui.translateMessage",
+        "Translate",
+        "Message",
+        r#"{} — translates the message being read, as the reading pane's Translate button does: its subject and visible text go to the OpenAI-compatible service set in File › Options › Translation, over HTTPS, once; the answer is shown in the body's place as plain text. Never an agent's"#,
+    ),
+    ("ui.showOriginal", "Show Original", "Message", "{} — the message's own subject and body again, instead of the translation shown"),
+    (
+        "ui.translateSettings",
+        "Translation Settings",
+        "File › Options",
+        r#"{"endpoint"?: string ("https://…/v1"), "model"?: string, "target"?: string (the language; empty: the interface language's)} — answers all three. Changing the endpoint forgets the API key saved for the old one"#,
+    ),
+    (
+        "ui.translateKey",
+        "Save Translation API Key",
+        "File › Options",
+        "{} — keeps the key typed in File › Options › Translation in the system's credential store, under the service's address. The key is never in ui.json, a log or a command's params. Never an agent's",
+    ),
+    (
+        "ui.translateKeyForget",
+        "Forget Translation API Key",
+        "File › Options",
+        "{} — removes the translation API key saved for the service's address from the system's credential store. Never an agent's",
+    ),
 ];
 
 /// The application.
@@ -2427,6 +2469,9 @@ pub struct MailApp {
     /// A Send/Receive that waits for the "sending" marks of what it sends to be written to the
     /// mailbox file before it is handed to the host ([`sending`], AU3-26).
     pub(crate) send_gate: Option<sending::Waiting>,
+    /// The translation of the message being read, the settings typed but not committed yet and
+    /// what the key's buttons last said ([`translation`]).
+    pub(crate) translation: translation::State,
 }
 
 /// A Send/Receive of one account in flight, its pieces to come. A JMAP account's run takes the place
@@ -2647,6 +2692,7 @@ impl MailApp {
             reading_ahead: None,
             swapping: false,
             send_gate: None,
+            translation: translation::State::default(),
         }
     }
 
@@ -3410,6 +3456,9 @@ impl MailApp {
 
     fn ui_command(&mut self, id: &str, p: &Value) -> Option<Result<Value, String>> {
         if let Some(result) = signature_files::command(self, id, p) {
+            return Some(result);
+        }
+        if let Some(result) = translation::command(self, id, p) {
             return Some(result);
         }
         let s = |k: &str| p.get(k).and_then(Value::as_str);
