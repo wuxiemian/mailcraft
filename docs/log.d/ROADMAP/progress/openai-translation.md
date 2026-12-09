@@ -1,1 +1,0 @@
-| 2026-12-09 | A message can be translated, on the owner's press of Translate, into the language set beside an OpenAI-compatible service's address and model in File › Options; only the text the reading pane shows is sent, over HTTPS, and the answer is shown as plain text, with Show Original beside Translate |

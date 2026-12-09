@@ -1,6 +1,6 @@
 # Mail privacy and hostile-input rules (full detail)
 
-> **Last reviewed:** 2026-11-17 · **Last updated:** 2026-12-07 · **Change:** minor
+> **Last reviewed:** 2026-11-17 · **Last updated:** 2026-12-09 · **Change:** minor
 
 The detailed rules behind `AGENTS.md` › Mail is private and mail is hostile. Read this before touching HTML rendering, picture or sender-image fetching, sign-in/OAuth scopes, secrets, Favorites, provider lookup, Exchange/EWS setup, TLS or header writing.
 
@@ -23,6 +23,7 @@ The detailed rules behind `AGENTS.md` › Mail is private and mail is hostile. R
 
 | Date | Change | Summary |
 |---|---|---|
+| 2026-12-09 | minor | Translating a message: only on the owner's press, only the text the reading pane shows, over HTTPS to the address set in File › Options, the key only in the credential store, the answer shown as plain text, and an agent unable to translate or handle the key |
 | 2026-12-07 | patch | Calendars and contacts: an online archive never has calendar or contacts servers of its own; Find's homes are kept only on hosts the owner saw named; the window closes when another mailbox takes the place of its own (#2412) |
 | 2026-12-06 | patch | Calendars and contacts: a token (a JMAP bearer token, an OAuth sign-in's, one GNOME Online Accounts holds) never goes to a calendar or contacts server, in Find too; such accounts' servers always have a password of their own (#2408) |
 | 2026-12-05 | minor | `Group.Read.All` (#2353): a calendar job asks for a token with it by itself, and only once an address the owner opened is found to be a Microsoft 365 group's, to read that group's calendar; never on a sign-in's page nor in the one question; in the administrator's approval with the rest |

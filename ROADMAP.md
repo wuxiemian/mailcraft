@@ -2,7 +2,7 @@
 
 **Stage: public beta** (0.8.0, 2026-10-24) · next: leaving beta, when every item of [the beta checklist](#the-beta-checklist) passes
 
-> **Last reviewed:** 2026-10-31 · **Last updated:** 2026-12-08 · **Change:** minor · **Target:** Microsoft Outlook (Microsoft 365, classic desktop)
+> **Last reviewed:** 2026-10-31 · **Last updated:** 2026-12-09 · **Change:** patch · **Target:** Microsoft Outlook (Microsoft 365, classic desktop)
 
 MailCraft aims for complete parity with Microsoft Outlook, then goes further on speed, openness,
 privacy and agent control. This page is the direction: where MailCraft stands, what beta must
@@ -247,6 +247,8 @@ follows:
 
 | Date | What landed |
 |---|---|
+| 2026-12-09 | A message can be translated, on the owner's press of Translate, into the language set beside an OpenAI-compatible service's address and model in File › Options; only the text the reading pane shows is sent, over HTTPS, and the answer is shown as plain text, with Show Original beside Translate |
+| 2026-12-09 | File › Options › General starts MailCraft when its owner signs in to the computer (the owner's Run key on Windows, a launch agent on macOS, an XDG autostart entry on Linux and the BSDs), and a sign-in start waits in the system tray until it is asked for |
 | 2026-12-08 | #2478: iCloud accounts read the checks iCloud writes (one `Authentication-Results` per check, under five ids) as one server's word, only through its whole block in iCloud's order, so sender pictures and the warning for mail that failed its checks work there; a lone or partial block a sender could have written vouches for nothing. Behaviour change: iCloud mail split by an earlier version no longer vouches for its sender (no sender picture, no remembered-sender picture download) until it is downloaded again, as where its block ended wasn't kept; the same for a message whose block is followed by a line read into the message (`Subject`, `From`…) |
 | 2026-12-07 | The Fuzz workflow builds the picked targets once, in a job of its own with a build cache that only the weekly run and main write, and each target's job runs the program it built for its minute; the same targets, time, corpus, seeds and sanitizer, on a dated nightly |
 | 2026-12-07 | CI on Linux no longer builds the workspace again after its tests: the doc-tests reuse the test build (build scripts and proc-macros are given no debuginfo outright, where cargo's default gave the crates the app also links a different profile in a build without the app), and the GNOME account linking tests run through nextest over the whole workspace instead of `cargo test -p mailcraft`, whose narrower features compiled two dozen crates again. The same tests run, the bus tests still one at a time |
@@ -908,6 +910,7 @@ follows:
 
 | Date | Change |
 |---|---|
+| 2026-12-09 | patch: progress log row for translating a message through an OpenAI-compatible service (`crates/ui-egui/src/translation.rs`). |
 | 2026-12-07 | #2433: printing, signing, encrypting and opening encrypted mail are said to have shipped; what remains is named |
 | 2026-12-06 | patch: progress log row for #2414, hostile input that stalled the program for long. |
 | 2026-12-05 | patch: progress log row for mail that came all at once beyond the download limit (#2384) |

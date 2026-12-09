@@ -1,4 +1,4 @@
-**MailCraft 0.17.0 in short**: new features and fixes for the public beta (testers welcome; sign up in [#11](https://github.com/GITHUB_REPOSITORY/issues/11))
+**MailCraft 0.17.1 in short**: new features and fixes for the public beta (testers welcome; sign up in [#11](https://github.com/GITHUB_REPOSITORY/issues/11))
 - Digitally sign and Encrypt mail with S/MIME or OpenPGP in the desktop app, and read Encrypted mail you receive ([#30](https://github.com/GITHUB_REPOSITORY/issues/30)).
 - Print messages, the calendar, contacts and tasks, or save them as PDF ([#32](https://github.com/GITHUB_REPOSITORY/issues/32)).
 - Exchange server accounts: calendars (preview) and contacts kept in step both ways ([#962](https://github.com/GITHUB_REPOSITORY/pull/962), [#2298](https://github.com/GITHUB_REPOSITORY/pull/2298)).
@@ -11,6 +11,8 @@
 - And more fixes, listed below.
 
 **What's new**
+- Translate a message into the language you choose, through a service compatible with OpenAI's chat completions: set the service's address, model and API key in File › Options › General, press Translate above a message's text, and Show Original brings the original back. Nothing is sent until you press it, only the text you see is sent, over HTTPS, and the answer is shown as plain text.
+- Start MailCraft when you sign in to this computer, from File › Options › General: a sign-in start waits in the system tray instead of opening a window.
 - Exchange server accounts have File › Info › Automatic Replies: turn them on or off, or set them for a time range, with the replies inside and outside your organisation and who outside gets one, read and changed on your Exchange server, as for Microsoft accounts. A reply too long for the server is refused with the reason rather than cut, for Microsoft accounts too. ([#2110](https://github.com/GITHUB_REPOSITORY/issues/2110))
 - **Android:** the first release of MailCraft for Android, for phones and tablets: mail, calendar, people and tasks for Microsoft accounts, signed in on Microsoft's own page. The signed APK is attached to this release; the Google Play listing (`work.mailcraft.android`) follows once Google has reviewed it.
 - **Message Details.** Right-click ▸ Details on a message (or the Details button in its own window) shows where it came from: the server checks its own server wrote down (SPF, DKIM, DMARC), the sender's IP address, marked when it is only what the sender's software wrote, and the route, the servers it passed. Nothing is guessed, and a line the sender could have written is never shown as the server's verdict ([#2535](https://github.com/GITHUB_REPOSITORY/issues/2535)).

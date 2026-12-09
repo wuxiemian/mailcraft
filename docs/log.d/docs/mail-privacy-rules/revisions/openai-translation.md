@@ -1,1 +1,0 @@
-| 2026-12-09 | minor | Translating a message: only on the owner's press, only the text the reading pane shows, over HTTPS to the address set in File › Options, the key only in the credential store, the answer shown as plain text, and an agent unable to translate or handle the key |
