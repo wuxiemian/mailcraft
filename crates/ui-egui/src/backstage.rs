@@ -97,7 +97,7 @@ fn heading(ui: &mut Ui, text: &str, t: &Tokens) {
     ui.add_space(4.0);
 }
 
-fn section(ui: &mut Ui, text: &str, t: &Tokens) {
+pub(crate) fn section(ui: &mut Ui, text: &str, t: &Tokens) {
     ui.add_space(10.0);
     ui.label(egui::RichText::new(text).font(semibold(14.0)).color(t.accent_text));
 }
@@ -794,7 +794,7 @@ fn choice_row<T: Copy + PartialEq>(
 }
 
 /// A labelled row: the label on the left, the control after it.
-fn row(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui)) {
+pub(crate) fn row(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui)) {
     crate::rtl::line(ui, |ui| {
         let t = Tokens::get(ui.ctx());
         // A label longer than the column, as a translation can be, pushes its control along.
@@ -1332,6 +1332,8 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     }
     crate::reading::invitation_options(app, ui);
     time_zones(app, ui, &prefs);
+    // Last on the page, so that the options before it keep the places they had.
+    crate::translation::options(app, ui, t);
 }
 
 /// The time zone the calendar is shown in, and a second one for its time bar, each with a label

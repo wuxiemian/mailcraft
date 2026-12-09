@@ -516,6 +516,8 @@ const SAFE: &[&str] = &[
     "ui.findInvitation",
     // Opens a form in the owner's window, filled in from a message; nothing is made until saved.
     "ui.dropOnModule",
+    // The message's own body again instead of a translation shown; it sends and changes nothing.
+    "ui.showOriginal",
 ];
 
 const SEND: &[&str] = &[
@@ -682,6 +684,8 @@ const SETTINGS: &[&str] = &[
     "ui.desktopAlerts",
     "ui.closeToTray",
     "ui.launchAtLogin",
+    // Told to the outside service only on the owner's click (see NEVER); an agent may not set it up.
+    "ui.translateSettings",
     "ui.repliesInWindow",
     "ui.attachmentPictures",
     "ui.swipeAction",
@@ -815,6 +819,11 @@ const NEVER: &[&str] = &[
     "ui.importPublicKey",
     "ui.verifyKey",
     "ui.markKeyVerified",
+    // A message's subject and text go to an outside service: only the owner's own click sends
+    // them, and the key that lets it happen is the owner's alone to keep or forget.
+    "ui.translateMessage",
+    "ui.translateKey",
+    "ui.translateKeyForget",
 ];
 
 /// A command's class by id; `None`: not classified (and so refused).

@@ -667,6 +667,12 @@ msgid "A file dialog is already open."
 msgstr "文件对话框已打开。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A key belongs to the service's address: changing the address forgets it. The key and the translation are kept in memory, and neither is ever written to the settings or the logs."
+msgstr "密钥属于服务的地址：更改地址会将其遗忘。密钥和译文只保存在内存中，绝不会写入设置或日志。"
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -779,6 +785,12 @@ msgstr "一封请求退订的邮件将通过发件箱从 {from} 发送到 {to}�
 #, fuzzy
 msgid "A message to somebody who has no Public key goes as it is, and the window says so before Send."
 msgstr "发给没有公钥的人的邮件会原样发出，窗口会在发送前提示。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A message's subject and text go to the service only when you press Translate on it, over HTTPS. Nothing is translated by itself, and an agent can't translate."
+msgstr "只有您按下“翻译”时，邮件主题和正文才会通过 HTTPS 发送到该服务。不会自动翻译任何内容，代理也无法翻译。"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -977,6 +989,12 @@ msgstr "此计算机上的帐户"
 #, fuzzy
 msgid "AM"
 msgstr "上午"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "API key"
+msgstr "API 密钥"
 
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
@@ -1415,7 +1433,7 @@ msgid "Added to Contacts"
 msgstr "已添加至联系人"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt crates/ui-egui/src/account_setup/senders.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs crates/ui-egui/src/printing.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt crates/ui-egui/src/account_setup/senders.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs crates/ui-egui/src/printing.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Address"
 msgstr "地址"
@@ -1805,6 +1823,12 @@ msgstr "Exchange 服务器还是 IMAP？"
 #, fuzzy
 msgid "An HTML signature file is at most 64 KB."
 msgstr "HTML 签名文件最大 64 KB。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "An OpenAI-compatible service's address, ending in /v1 for most (for example https://api.openai.com/v1)."
+msgstr "兼容 OpenAI 的服务的地址，多数以 /v1 结尾（例如 https://api.openai.com/v1）。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -5958,6 +5982,12 @@ msgid "Drafts"
 msgstr "草稿"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Drafts aren't translated."
+msgstr "草稿不会被翻译。"
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -7186,7 +7216,7 @@ msgid "For now, your automatic replies aren't changed: {error}"
 msgstr "目前不会更改自动回复：{error}"
 
 #. interface
-#: crates/ui-egui/src/ews_setup.rs
+#: crates/ui-egui/src/ews_setup.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Forget"
 msgstr "清除"
@@ -7196,6 +7226,12 @@ msgstr "清除"
 #, fuzzy
 msgid "Forget Downloaded Calendar and Contacts"
 msgstr "清除已下载的日历和联系人"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Forget Translation API Key"
+msgstr "忘记翻译 API 密钥"
 
 #. command label
 #: crates/engine/src/cmd/account.rs
@@ -9346,6 +9382,12 @@ msgid "Keep on the server of {address}"
 msgstr "保留在 {address} 的服务器上"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Keep the key in the system's credential store, under this service's address."
+msgstr "将密钥保存在系统的凭据存储中，以该服务的地址为名。"
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "Keep the notes and journal entries"
@@ -11127,6 +11169,12 @@ msgstr "最小化"
 msgid "Mobile"
 msgstr "手机"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Model"
+msgstr "模型"
+
 #. ribbon location
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
@@ -11553,7 +11601,7 @@ msgid "NBSP"
 msgstr "NBSP"
 
 #. interface, name
-#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs
+#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Name"
 msgstr "名称"
@@ -13489,6 +13537,12 @@ msgstr "仅信任此证书，且仅适用于此账户。如果服务器以后提
 msgid "Only this event is changed, not the series."
 msgstr "仅更改此事件，不更改整个系列。"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Only this message's headers are here; open it in full first."
+msgstr "此邮件目前只有标头；请先完整打开它。"
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt
 #, fuzzy
@@ -13654,6 +13708,12 @@ msgstr "打开共享日历…"
 #, fuzzy
 msgid "Open a mailbox of your organisation that you were given Full Access to, such as a team's, under this account"
 msgstr "在此账户下打开您已获完全访问权限的组织邮箱，例如团队邮箱"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Open a message to translate it."
+msgstr "打开一封邮件以进行翻译。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13902,7 +13962,7 @@ msgid "Optional"
 msgstr "可选"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Options"
 msgstr "选项"
@@ -14278,6 +14338,12 @@ msgstr "粘贴或编写签名的 HTML"
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "粘贴不接受参数：它将复制或剪切的内容放到选定的时间"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Paste the key"
+msgstr "粘贴密钥"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -15493,6 +15559,12 @@ msgid "Remove the delay"
 msgstr "移除延迟"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Remove the key saved for this service's address from the system's credential store."
+msgstr "从系统的凭据存储中删除为该服务地址保存的密钥。"
+
+#. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
@@ -16174,7 +16246,7 @@ msgid "Saturday"
 msgstr "星期六"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Save"
 msgstr "保存"
@@ -16311,6 +16383,12 @@ msgstr "将已发送邮件保存到"
 msgid "Save Signature"
 msgstr "保存签名"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Save Translation API Key"
+msgstr "保存翻译 API 密钥"
+
 #. command label, interface
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
@@ -16383,6 +16461,12 @@ msgstr "请先保存或放弃对此账户的更改，再切换到 Google 登录�
 msgid "Save out"
 msgstr "保存到文件"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Save the translation service's API key in File › Options first."
+msgstr "请先在“文件 › 选项”中保存翻译服务的 API 密钥。"
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -16400,6 +16484,12 @@ msgstr "保存到文件"
 #, fuzzy
 msgid "Saved Text"
 msgstr "已保存的文本"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Saved in the system's credential store."
+msgstr "已保存在系统的凭据存储中。"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17292,6 +17382,12 @@ msgstr "正在发送…"
 msgid "Sends the report to the MailCraft team, as this window shows it."
 msgstr "按此窗口显示的内容向 MailCraft 团队发送报告。"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Sends this message's subject and text, once, to the translation service set in File › Options, over HTTPS. The answer is shown here as plain text; nothing else is sent, and no translation is asked for by itself."
+msgstr "仅将本邮件的主题和正文一次发送到“文件 › 选项”中设置的翻译服务，通过 HTTPS。答复会以纯文本形式显示在这里；不会发送其他内容，也不会自动请求翻译。"
+
 #. name
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -17453,6 +17549,18 @@ msgstr "设为默认"
 #, fuzzy
 msgid "Set importance"
 msgstr "设置重要性"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address and model in File › Options first."
+msgstr "请先在“文件 › 选项”中设置翻译服务的地址和模型。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address first."
+msgstr "请先设置翻译服务的地址。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -17701,6 +17809,12 @@ msgstr "显示在线存档"
 #, fuzzy
 msgid "Show Only This Calendar"
 msgstr "仅显示此日历"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Show Original"
+msgstr "显示原文"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/nav.rs
@@ -19473,6 +19587,12 @@ msgid "That isn't a GitHub username: letters, digits and single hyphens, 39 at m
 msgstr "这不是有效的 GitHub 用户名：只能使用字母、数字和不连续的连字符，最多 39 个字符。如果没有用户名，请留空。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That isn't a key the service could have given: it has characters a key can't, or it is too long."
+msgstr "这不可能是该服务提供的密钥：它包含密钥不可能有的字符，或者太长。"
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "That isn't the password of this file."
@@ -19489,6 +19609,12 @@ msgstr "该密钥已在卡上"
 #, fuzzy
 msgid "That key wasn't taken: the keys kept for this recipient changed. Press Send again to see them."
 msgstr "未采用该密钥：为此收件人保存的密钥已更改。请再次按“发送”查看。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That message isn't here any more."
+msgstr "该邮件已不在这里。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -19707,16 +19833,46 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "发送会议时，账户服务器会创建会议，并返回加入链接。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't carry a user name."
+msgstr "地址不能包含用户名。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't have spaces."
+msgstr "地址不能包含空格。"
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
 msgstr "该地址没有指向日历或联系人。请在“更改…”中检查。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address has no server name."
+msgstr "地址没有服务器名称。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address is too long."
+msgstr "地址太长。"
+
+#. interface
 #: crates/ui-egui/src/check_names.rs
 #, fuzzy
 msgid "The address list has more people of that name than it shows: type more of it to find one not listed."
 msgstr "地址列表中同名的人比显示的更多：请输入更多姓名内容以查找未列出的人。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address must begin with https://."
+msgstr "地址必须以 https:// 开头。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs
@@ -20363,6 +20519,12 @@ msgstr "接收邮件服务器不是有效的主机名（应使用字母、数字
 msgid "The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License 1.1). Every icon is drawn in code and is original work. No artwork, fonts or text from other mail programs are included."
 msgstr "界面字体为 Inter、Source Sans 3 和 JetBrains Mono（SIL Open Font License 1.1）。所有图标均由代码绘制，为原创作品。未包含其他邮件软件的图像、字体或文本。"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The interface language"
+msgstr "界面语言"
+
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
@@ -20376,10 +20538,22 @@ msgid "The kept contact is always merged"
 msgstr "保留的联系人始终会合并"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key couldn't be kept in the system's credential store."
+msgstr "无法将密钥保存在系统的凭据存储中。"
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "The key couldn't be removed from the system's credential store."
 msgstr "无法从系统的凭据存储中删除密钥。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is forgotten."
+msgstr "密钥已被遗忘。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -20394,6 +20568,12 @@ msgid "The key is not marked as verified."
 msgstr "密钥未标记为已验证。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is only ever kept in the system's credential store, never in MailCraft's settings."
+msgstr "密钥只保存在系统的凭据存储中，绝不写入 MailCraft 的设置。"
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "The key that made it isn't one that may sign."
@@ -20404,6 +20584,18 @@ msgstr "生成该签名的密钥不具备签名权限。"
 #, fuzzy
 msgid "The key was removed from this computer."
 msgstr "密钥已从此计算机上移除。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language to translate into; empty uses the interface language's own name."
+msgstr "要翻译成的语言；留空则使用界面语言本身的名称。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language's name is too long."
+msgstr "语言名称太长。"
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -20656,6 +20848,18 @@ msgstr "无法为打印排版这些邮件。"
 #, fuzzy
 msgid "The messages of the folder in view, as .mbox"
 msgstr "将当前查看的文件夹中的邮件保存为 .mbox"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model the service translates with, as its documentation names it (for example gpt-4o-mini)."
+msgstr "服务用于翻译的模型，按其文档中的名称（例如 gpt-4o-mini）。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model's name is too long."
+msgstr "模型名称太长。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -21649,6 +21853,12 @@ msgid "The system's credential store"
 msgstr "系统的凭证存储"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The system's credential store couldn't give the translation service's key back."
+msgstr "系统的凭据存储无法取回翻译服务的密钥。"
+
+#. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "The system's credential store is locked, or unlocking it was refused"
@@ -21713,6 +21923,36 @@ msgstr "无法接收待办事项：{error}"
 #, fuzzy
 msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "无法记录发送的待办事项：{error}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service answered {status}."
+msgstr "翻译服务返回了 {status}。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service couldn't be reached."
+msgstr "无法连接到翻译服务。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's address must begin with https:// (http:// only for a service on this computer)."
+msgstr "翻译服务的地址必须以 https:// 开头（http:// 仅用于本机上的服务）。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's answer didn't hold a translation."
+msgstr "翻译服务的答复中没有译文。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's certificate isn't one this computer trusts."
+msgstr "此计算机不信任翻译服务的证书。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22268,6 +22508,12 @@ msgid "This computer doesn't trust the certificate the server at {host} shows. I
 msgstr "此计算机不信任 {host} 服务器提供的证书。如果这是您组织的服务器，可以为此账户信任这张证书。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This computer has no credential store to keep the key in."
+msgstr "此计算机没有可保存密钥的凭据存储。"
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
@@ -22732,6 +22978,12 @@ msgid_plural "This message has more recipients than MailCraft checks: only the f
 msgstr[0] "此邮件的收件人多于 MailCraft 检查的数量：只检查了第一位。"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message has no text to translate."
+msgstr "此邮件没有可翻译的文本。"
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This message has no text."
@@ -22772,6 +23024,12 @@ msgstr "此邮件的加密方式 MailCraft 暂时还无法打开。"
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "此邮件位于垃圾邮件中：请删除它，而不是退订。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message is too long to translate."
+msgstr "此邮件太长，无法翻译。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -22954,6 +23212,12 @@ msgstr "此规则无法保存在服务器上：{why}。它只会在 MailCraft �
 #, fuzzy
 msgid "This series is still on its way to the account's server. Change one of its days once it is there (in a moment)."
 msgstr "此系列尚在发送到该账户服务器的途中。请稍候，待它到达后再更改其中某一天。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This setting has a character that can't be used here."
+msgstr "此设置包含无法在此使用的字符。"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -23347,11 +23611,53 @@ msgstr "总大小"
 msgid "Tracking"
 msgstr "追踪"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
+#. command label, interface, ribbon
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Translate"
 msgstr "翻译"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translate into"
+msgstr "翻译为"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translated into {language}"
+msgstr "已翻译为{language}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating a message is available in the desktop app."
+msgstr "在桌面应用中才能翻译邮件。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating…"
+msgstr "正在翻译…"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation"
+msgstr "翻译"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Translation Settings"
+msgstr "翻译设置"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation service"
+msgstr "翻译服务"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -23478,6 +23784,12 @@ msgstr "在搜索框中输入姓名以搜索组织的地址列表"
 #, fuzzy
 msgid "Type the account's password with Send/Receive first, then change your automatic replies."
 msgstr "请先在“发送/接收”中键入该账户的密码，然后再更改自动回复。"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Type the key first."
+msgstr "请先输入密钥。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

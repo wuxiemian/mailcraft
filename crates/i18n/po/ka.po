@@ -669,6 +669,12 @@ msgid "A file dialog is already open."
 msgstr "ფაილის დიალოგი უკვე გახსნილია."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A key belongs to the service's address: changing the address forgets it. The key and the translation are kept in memory, and neither is ever written to the settings or the logs."
+msgstr "გასაღები ეკუთვნის სერვისის მისამართს: მისამართის შეცვლა ავიწყებს მას. გასაღები და თარგმანი მეხსიერებაში რჩება და არასოდეს იწერება პარამეტრებში ან ჟურნალებში."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "A key is marked Verified only in the dialog that shows its fingerprint, by you"
@@ -781,6 +787,12 @@ msgstr "გამოწერის გაუქმების მოთხო�
 #, fuzzy
 msgid "A message to somebody who has no Public key goes as it is, and the window says so before Send."
 msgstr "შეტყობინება ადამიანს, რომელსაც საჯარო გასაღები არ აქვს, უცვლელად გაიგზავნება და ფანჯარა ამას გაგზავნამდე შეგატყობინებთ."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "A message's subject and text go to the service only when you press Translate on it, over HTTPS. Nothing is translated by itself, and an agent can't translate."
+msgstr "წერილის თემა და ტექსტი სერვისს მხოლოდ მაშინ მიდის, როცა თარგმნას დააჭერთ, HTTPS-ით. არაფერი ითარგმნება თავისით და აგენტს თარგმნა არ შეუძლია."
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -979,6 +991,12 @@ msgstr "ანგარიშები ამ კომპიუტერზე"
 #, fuzzy
 msgid "AM"
 msgstr "AM"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "API key"
+msgstr "API გასაღები"
 
 #. android, interface, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs
@@ -1417,7 +1435,7 @@ msgid "Added to Contacts"
 msgstr "დაემატა კონტაქტებში"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt crates/ui-egui/src/account_setup/senders.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs crates/ui-egui/src/printing.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PeopleScreen.kt crates/ui-egui/src/account_setup/senders.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/merge_contacts.rs crates/ui-egui/src/people_view.rs crates/ui-egui/src/printing.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Address"
 msgstr "მისამართი"
@@ -1809,6 +1827,12 @@ msgstr "Exchange სერვერი თუ IMAP?"
 #, fuzzy
 msgid "An HTML signature file is at most 64 KB."
 msgstr "HTML ხელმოწერის ფაილი 64 კბ-ზე დიდი არ უნდა იყოს."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "An OpenAI-compatible service's address, ending in /v1 for most (for example https://api.openai.com/v1)."
+msgstr "OpenAI-სთან თავსებადი სერვისის მისამართი, უმეტესობას /v1-ით მთავრდება (მაგალითად https://api.openai.com/v1)."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -5966,6 +5990,12 @@ msgid "Drafts"
 msgstr "მონახაზები"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Drafts aren't translated."
+msgstr "მონახაზები არ ითარგმნება."
+
+#. interface
 #: crates/ui-egui/src/graph_switch.rs
 #, fuzzy
 msgid "Drafts you haven't sent go to your Drafts on the server. Folders and messages that are only on this computer stay on this computer, in a folder called \"Kept from {account}\". Your folders in Favorites stay there."
@@ -7204,7 +7234,7 @@ msgid "For now, your automatic replies aren't changed: {error}"
 msgstr "ჯერჯერობით თქვენი ავტომატური პასუხები არ იცვლება: {error}"
 
 #. interface
-#: crates/ui-egui/src/ews_setup.rs
+#: crates/ui-egui/src/ews_setup.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Forget"
 msgstr "დავიწყება"
@@ -7214,6 +7244,12 @@ msgstr "დავიწყება"
 #, fuzzy
 msgid "Forget Downloaded Calendar and Contacts"
 msgstr "ჩამოტვირთული კალენდრისა და კონტაქტების დავიწყება"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Forget Translation API Key"
+msgstr "თარგმნის API გასაღების დავიწყება"
 
 #. command label
 #: crates/engine/src/cmd/account.rs
@@ -9370,6 +9406,12 @@ msgid "Keep on the server of {address}"
 msgstr "შენახვა ანგარიშის {address} სერვერზე"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Keep the key in the system's credential store, under this service's address."
+msgstr "გასაღები შეინახეთ სისტემის სერტიფიკატების საცავში, ამ სერვისის მისამართის ქვეშ."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "Keep the notes and journal entries"
@@ -11153,6 +11195,12 @@ msgstr "ჩაკეცვა"
 msgid "Mobile"
 msgstr "მობილური"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Model"
+msgstr "მოდელი"
+
 #. ribbon location
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
@@ -11580,7 +11628,7 @@ msgid "NBSP"
 msgstr "NBSP"
 
 #. interface, name
-#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs
+#: crates/engine/src/session.rs crates/ui-egui/src/credits.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/meeting_dialogs/share.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Name"
 msgstr "სახელი"
@@ -13519,6 +13567,12 @@ msgstr "სანდოა მხოლოდ ეს სერტიფიკა
 msgid "Only this event is changed, not the series."
 msgstr "მხოლოდ ამ დღის ღონისძიება იცვლება და არა მთელი სერია."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Only this message's headers are here; open it in full first."
+msgstr "ამ წერილის მხოლოდ სათაურებია აქ; ჯერ სრულად გახსენით."
+
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt
 #, fuzzy
@@ -13684,6 +13738,12 @@ msgstr "გაზიარებული კალენდრის გახ�
 #, fuzzy
 msgid "Open a mailbox of your organisation that you were given Full Access to, such as a team's, under this account"
 msgstr "ამ ანგარიშში თქვენი ორგანიზაციის საფოსტო ყუთის გახსნა, რომელზეც სრული წვდომა (Full Access) მოგეცათ, მაგალითად, გუნდის ყუთის"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Open a message to translate it."
+msgstr "გახსენით წერილი მის სათარგმნად."
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -13932,7 +13992,7 @@ msgid "Optional"
 msgstr "არასავალდებულო"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Options"
 msgstr "პარამეტრები"
@@ -14308,6 +14368,12 @@ msgstr "ჩასვით ან დაწერეთ ხელმოწერ
 #, fuzzy
 msgid "Paste takes no parameters: it puts what was copied or cut where a time is picked"
 msgstr "ჩასმა პარამეტრებს არ იღებს: დაკოპირებულს ან ამოჭრილს სვამს იქ, სადაც დროა არჩეული"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Paste the key"
+msgstr "ჩასვით გასაღები"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -15526,6 +15592,12 @@ msgid "Remove the delay"
 msgstr "დაყოვნების მოხსნა"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Remove the key saved for this service's address from the system's credential store."
+msgstr "ამოიღეთ სისტემის სერტიფიკატების საცავიდან ამ სერვისის მისამართისთვის შენახული გასაღები."
+
+#. interface
 #: crates/ui-egui/src/encryption.rs
 #, fuzzy
 msgid "Remove them, or send the message without encryption: anybody on the way can read it."
@@ -16207,7 +16279,7 @@ msgid "Saturday"
 msgstr "შაბათი"
 
 #. android, interface
-#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs
+#: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/PersonEditor.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskEditorScreen.kt crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/forms.rs crates/ui-egui/src/signatures.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Save"
 msgstr "შენახვა"
@@ -16344,6 +16416,12 @@ msgstr "გაგზავნილი ელემენტის შენა�
 msgid "Save Signature"
 msgstr "ხელმოწერის შენახვა"
 
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Save Translation API Key"
+msgstr "თარგმნის API გასაღების შენახვა"
+
 #. command label, interface
 #: crates/engine/src/cmd/file.rs crates/ui-egui/src/backstage.rs
 #, fuzzy
@@ -16416,6 +16494,12 @@ msgstr "Google-ით შესვლაზე გადასვლამდე
 msgid "Save out"
 msgstr "ფაილად შენახვა"
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Save the translation service's API key in File › Options first."
+msgstr "ჯერ შეინახეთ თარგმნის სერვისის API გასაღები ფაილი › პარამეტრებში."
+
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -16433,6 +16517,12 @@ msgstr "„ფაილებში“ შენახვა"
 #, fuzzy
 msgid "Saved Text"
 msgstr "შენახული ტექსტი"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Saved in the system's credential store."
+msgstr "შენახულია სისტემის სერტიფიკატების საცავში."
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -17330,6 +17420,12 @@ msgstr "გაგზავნა…"
 msgid "Sends the report to the MailCraft team, as this window shows it."
 msgstr "აგზავნის მოხსენებას MailCraft-ის გუნდთან, ისე, როგორც ამ ფანჯარაშია ნაჩვენები."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Sends this message's subject and text, once, to the translation service set in File › Options, over HTTPS. The answer is shown here as plain text; nothing else is sent, and no translation is asked for by itself."
+msgstr "ერთხელ აგზავნის ამ წერილის თემასა და ტექსტს ფაილი › პარამეტრებში დაყენებულ თარგმნის სერვისზე, HTTPS-ით. პასუხი აქ ჩვეულებრივ ტექსტად ჩანს; სხვა არაფერი იგზავნება და არცერთი თარგმანი თავისით არ ითხოვება."
+
 #. name
 #: crates/ui-egui/src/forms.rs
 #, fuzzy
@@ -17491,6 +17587,18 @@ msgstr "ნაგულისხმევად დაყენება"
 #, fuzzy
 msgid "Set importance"
 msgstr "პრიორიტეტის დაყენება"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address and model in File › Options first."
+msgstr "ჯერ დააყენეთ თარგმნის სერვისის მისამართი და მოდელი ფაილი › პარამეტრებში."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Set the translation service's address first."
+msgstr "ჯერ დააყენეთ თარგმნის სერვისის მისამართი."
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -17741,6 +17849,12 @@ msgstr "ონლაინ არქივის ჩვენება"
 #, fuzzy
 msgid "Show Only This Calendar"
 msgstr "მხოლოდ ამ კალენდრის ჩვენება"
+
+#. command label, interface
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Show Original"
+msgstr "ორიგინალის ჩვენება"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/nav.rs
@@ -19515,6 +19629,12 @@ msgid "That isn't a GitHub username: letters, digits and single hyphens, 39 at m
 msgstr "ეს GitHub-ის მომხმარებლის სახელი არ არის: ასოები, ციფრები და ცალკეული დეფისები, მაქსიმუმ 39. თუ არ გაქვთ, ველი ცარიელი დატოვეთ."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That isn't a key the service could have given: it has characters a key can't, or it is too long."
+msgstr "ეს არ შეიძლება იყოს სერვისის მიცემული გასაღები: მას აქვს სიმბოლოები, რომლებიც გასაღებს არ შეიძლება ჰქონდეს, ან ძალიან გრძელია."
+
+#. interface
 #: crates/ui-egui/src/import_pst.rs
 #, fuzzy
 msgid "That isn't the password of this file."
@@ -19531,6 +19651,12 @@ msgstr "ეს გასაღები უკვე ბარათზეა"
 #, fuzzy
 msgid "That key wasn't taken: the keys kept for this recipient changed. Press Send again to see them."
 msgstr "ეს გასაღები არ იქნა მიღებული: ამ მიმღებისთვის შენახული გასაღებები შეიცვალა. მათ სანახავად კვლავ დააჭირეთ გაგზავნას."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "That message isn't here any more."
+msgstr "ეს წერილი აღარ არის აქ."
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -19749,16 +19875,46 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "ანგარიშის სერვერი მას შეხვედრის გაგზავნისას ქმნის; შესაერთებელი ბმული მასთან ერთად ბრუნდება."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't carry a user name."
+msgstr "მისამართი ვერ შეიცავს მომხმარებლის სახელს."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address can't have spaces."
+msgstr "მისამართი ვერ შეიცავს ჰარებს."
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
 msgstr "მისამართი კალენდრებამდე ან კონტაქტებამდე არ მიდის. შეამოწმეთ „შეცვლა…“-ში."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address has no server name."
+msgstr "მისამართს სერვერის სახელი არ აქვს."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address is too long."
+msgstr "მისამართი ძალიან გრძელია."
+
+#. interface
 #: crates/ui-egui/src/check_names.rs
 #, fuzzy
 msgid "The address list has more people of that name than it shows: type more of it to find one not listed."
 msgstr "მისამართების სიაში ამ სახელით იმაზე მეტი ადამიანია, ვიდრე ჩანს: ჩამოუთვლელის მოსაძებნად სახელი უფრო სრულად აკრიფეთ."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The address must begin with https://."
+msgstr "მისამართი უნდა იწყებოდეს https://-ით."
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs
@@ -20408,6 +20564,12 @@ msgstr "შემომავალი ფოსტის სერვერი 
 msgid "The interface fonts are Inter, Source Sans 3 and JetBrains Mono (SIL Open Font License 1.1). Every icon is drawn in code and is original work. No artwork, fonts or text from other mail programs are included."
 msgstr "ინტერფეისის შრიფტებია Inter, Source Sans 3 და JetBrains Mono (SIL Open Font License 1.1). ყველა ხატულა კოდითაა დახატული და ორიგინალური ნამუშევარია. სხვა საფოსტო პროგრამების გრაფიკა, შრიფტები ან ტექსტი არ არის გამოყენებული."
 
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The interface language"
+msgstr "ინტერფეისის ენა"
+
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
 #, fuzzy
@@ -20421,10 +20583,22 @@ msgid "The kept contact is always merged"
 msgstr "დატოვებული კონტაქტი ყოველთვის ერთიანდება"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key couldn't be kept in the system's credential store."
+msgstr "გასაღების შენახვა სისტემის სერტიფიკატების საცავში ვერ მოხერხდა."
+
+#. interface
 #: crates/ui-egui/src/security.rs
 #, fuzzy
 msgid "The key couldn't be removed from the system's credential store."
 msgstr "გასაღები სისტემის ავტორიზაციის მონაცემების საცავიდან ვერ წაიშალა."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is forgotten."
+msgstr "გასაღები დავიწყებულია."
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -20439,6 +20613,12 @@ msgid "The key is not marked as verified."
 msgstr "გასაღები დადასტურებულად არ არის მონიშნული."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The key is only ever kept in the system's credential store, never in MailCraft's settings."
+msgstr "გასაღები მხოლოდ სისტემის სერტიფიკატების საცავში ინახება, არასოდეს MailCraft-ის პარამეტრებში."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "The key that made it isn't one that may sign."
@@ -20449,6 +20629,18 @@ msgstr "გასაღები, რომლითაც ის შეიქ�
 #, fuzzy
 msgid "The key was removed from this computer."
 msgstr "გასაღები ამ კომპიუტერიდან წაიშალა."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language to translate into; empty uses the interface language's own name."
+msgstr "ენა, რომელზეც თარგმნა ხდება; ცარიელი იყენებს ინტერფეისის ენის საკუთარ სახელს."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The language's name is too long."
+msgstr "ენის სახელი ძალიან გრძელია."
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -20701,6 +20893,18 @@ msgstr "შეტყობინებების დასაბეჭდა�
 #, fuzzy
 msgid "The messages of the folder in view, as .mbox"
 msgstr "ხედში არსებული საქაღალდის წერილები, .mbox ფორმატში"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model the service translates with, as its documentation names it (for example gpt-4o-mini)."
+msgstr "მოდელი, რომლითაც სერვისი თარგმნის, როგორც მისი დოკუმენტაცია უწოდებს (მაგალითად gpt-4o-mini)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The model's name is too long."
+msgstr "მოდელის სახელი ძალიან გრძელია."
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -21700,6 +21904,12 @@ msgid "The system's credential store"
 msgstr "სისტემის ავტორიზაციის მონაცემების საცავი"
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The system's credential store couldn't give the translation service's key back."
+msgstr "სისტემის სერტიფიკატების საცავმა ვერ დააბრუნა თარგმნის სერვისის გასაღები."
+
+#. interface
 #: crates/ui-egui/src/lib.rs
 #, fuzzy
 msgid "The system's credential store is locked, or unlocking it was refused"
@@ -21764,6 +21974,36 @@ msgstr "To Do-ს დავალებების ჩაწერა ვერ
 #, fuzzy
 msgid "The to-dos sent couldn't be noted: {error}"
 msgstr "გაგზავნილი To Do-ს დავალებები ვერ აღირიცხა: {error}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service answered {status}."
+msgstr "თარგმნის სერვისმა უპასუხა {status}."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service couldn't be reached."
+msgstr "თარგმნის სერვისთან დაკავშირება ვერ მოხერხდა."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's address must begin with https:// (http:// only for a service on this computer)."
+msgstr "თარგმნის სერვისის მისამართი უნდა იწყებოდეს https://-ით (http:// მხოლოდ ამ კომპიუტერზე არსებული სერვისისთვის)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's answer didn't hold a translation."
+msgstr "თარგმნის სერვისის პასუხი თარგმანს არ შეიცავდა."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "The translation service's certificate isn't one this computer trusts."
+msgstr "ამ კომპიუტერს თარგმნის სერვისის სერტიფიკატი არ ენდობა."
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22320,6 +22560,12 @@ msgid "This computer doesn't trust the certificate the server at {host} shows. I
 msgstr "ეს კომპიუტერი არ ენდობა სერტიფიკატს, რომელსაც სერვერი {host} აჩვენებს. თუ ეს თქვენი ორგანიზაციის სერვერია, შეგიძლიათ ამ ანგარიშისთვის სწორედ ამ ერთ სერტიფიკატს ენდოთ."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This computer has no credential store to keep the key in."
+msgstr "ამ კომპიუტერს გასაღების შესანახი სერტიფიკატების საცავი არ აქვს."
+
+#. interface
 #: crates/ui-egui/src/reading/signature.rs
 #, fuzzy
 msgid "This computer's certification authorities haven't been read yet: the signature is checked again when they are."
@@ -22792,6 +23038,12 @@ msgstr[0] "ამ წერილს იმაზე მეტი მიმღ�
 msgstr[1] "ამ წერილს იმაზე მეტი მიმღები აქვს, ვიდრე MailCraft ამოწმებს: შემოწმდა მხოლოდ პირველი {n}."
 
 #. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message has no text to translate."
+msgstr "ამ წერილს სათარგმნი ტექსტი არ აქვს."
+
+#. interface
 #: crates/ui-egui/src/reading/view.rs
 #, fuzzy
 msgid "This message has no text."
@@ -22832,6 +23084,12 @@ msgstr "ეს წერილი დაშიფრულია ისე, რ�
 #, fuzzy
 msgid "This message is in Junk E-mail: delete it rather than unsubscribing."
 msgstr "ეს წერილი „არასასურველ ფოსტაშია“: გამოწერის გაუქმების ნაცვლად წაშალეთ."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This message is too long to translate."
+msgstr "ეს წერილი ძალიან გრძელია თარგმნისთვის."
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -23016,6 +23274,12 @@ msgstr "ამ წესის სერვერზე შენახვა �
 #, fuzzy
 msgid "This series is still on its way to the account's server. Change one of its days once it is there (in a moment)."
 msgstr "ეს სერია ჯერ კიდევ გზაშია ანგარიშის სერვერისკენ. მისი რომელიმე დღე შეცვალეთ, როცა იქ აღმოჩნდება (ცოტა ხანში)."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "This setting has a character that can't be used here."
+msgstr "ეს პარამეტრი შეიცავს სიმბოლოს, რომელიც აქ ვერ გამოიყენება."
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -23409,11 +23673,53 @@ msgstr "სულ ზომა"
 msgid "Tracking"
 msgstr "თვალის დევნება"
 
-#. ribbon
-#: crates/ui-egui/src/ribbon.rs
+#. command label, interface, ribbon
+#: crates/ui-egui/src/lib.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/translation.rs
 #, fuzzy
 msgid "Translate"
 msgstr "თარგმნა"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translate into"
+msgstr "თარგმნა ენაზე"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translated into {language}"
+msgstr "თარგმნილია ენაზე {language}"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating a message is available in the desktop app."
+msgstr "წერილის თარგმნა ხელმისაწვდომია დესკტოპ აპში."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translating…"
+msgstr "ითარგმნება…"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation"
+msgstr "თარგმანი"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Translation Settings"
+msgstr "თარგმნის პარამეტრები"
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Translation service"
+msgstr "თარგმნის სერვისი"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -23540,6 +23846,12 @@ msgstr "ორგანიზაციის მისამართები�
 #, fuzzy
 msgid "Type the account's password with Send/Receive first, then change your automatic replies."
 msgstr "ჯერ აკრიფეთ ანგარიშის პაროლი გაგზავნა/მიღებით, შემდეგ შეცვალეთ ავტომატური პასუხები."
+
+#. interface
+#: crates/ui-egui/src/translation.rs
+#, fuzzy
+msgid "Type the key first."
+msgstr "ჯერ აკრიფეთ გასაღები."
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
