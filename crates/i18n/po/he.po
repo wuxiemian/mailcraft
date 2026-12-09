@@ -18668,10 +18668,22 @@ msgid "Start In"
 msgstr "התחלה ב"
 
 #. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Start MailCraft when I sign in to this computer"
+msgstr "הפעלת MailCraft בעת הכניסה למחשב הזה"
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Start Over and Replace It"
 msgstr "התחלה מחדש והחלפה"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Start When You Sign In"
+msgstr "הפעלה בעת הכניסה"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -18702,6 +18714,12 @@ msgstr "התחלה מחדש"
 #, fuzzy
 msgid "Start time:"
 msgstr "שעת התחלה:"
+
+#. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Starting MailCraft when you sign in isn't available here."
+msgstr "הפעלת MailCraft בעת הכניסה אינה זמינה כאן."
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs

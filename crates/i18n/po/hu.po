@@ -18636,10 +18636,22 @@ msgid "Start In"
 msgstr "Indítás itt"
 
 #. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Start MailCraft when I sign in to this computer"
+msgstr "A MailCraft indítása, amikor bejelentkezem erre a számítógépre"
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Start Over and Replace It"
 msgstr "Újrakezdés és lecserélés"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Start When You Sign In"
+msgstr "Indítás bejelentkezéskor"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -18670,6 +18682,12 @@ msgstr "Újrakezdés"
 #, fuzzy
 msgid "Start time:"
 msgstr "Kezdés:"
+
+#. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Starting MailCraft when you sign in isn't available here."
+msgstr "A MailCraft indítása bejelentkezéskor itt nem érhető el."
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs

@@ -18627,10 +18627,22 @@ msgid "Start In"
 msgstr "启动时显示"
 
 #. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Start MailCraft when I sign in to this computer"
+msgstr "登录此计算机时启动 MailCraft"
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Start Over and Replace It"
 msgstr "重新开始并替换"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Start When You Sign In"
+msgstr "登录时启动"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -18661,6 +18673,12 @@ msgstr "重新开始"
 #, fuzzy
 msgid "Start time:"
 msgstr "开始时间："
+
+#. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Starting MailCraft when you sign in isn't available here."
+msgstr "在此环境中无法设置登录时启动 MailCraft。"
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs

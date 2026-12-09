@@ -226,6 +226,9 @@ mod label_columns_tests;
 #[cfg(test)]
 #[path = "late_work_tests.rs"]
 mod late_work_tests;
+mod launch_at_login;
+#[cfg(test)]
+mod launch_at_login_tests;
 #[cfg(test)]
 mod leave_message_tests;
 mod left_out;
@@ -425,6 +428,9 @@ pub use unconfirmed::ConfirmedMailbox;
 /// Platform services injected by the host (file dialogs, downloads, servers, storage).
 #[derive(Default)]
 pub struct Services {
+    /// Desktop: turn "start MailCraft when the owner signs in" on or off, and say where it stands
+    /// (`None` asks). Absent where the system has no such setting (the browser, a Flatpak).
+    pub login_item: Option<Box<dyn Fn(Option<bool>) -> Result<bool, String>>>,
     /// Local system dictionaries for the message composer, when the host provides them.
     pub spelling: Option<spelling::Host>,
     /// The Windows host reads the local Recent Items folder on a worker, only when asked by the owner.
@@ -1700,6 +1706,12 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
     ("ui.googleClientId", "Google Desktop Application ID", "File › Options", r#"{"value": string (empty: the build's own)}"#),
     ("ui.rememberSignIn", "Remember Passwords and Sign-Ins", "File › Options", r#"{"value"?: bool (default: toggle)}"#),
     ("ui.closeToTray", "Close to system tray", "File › Options › General", r#"{"value"?: bool (default: toggle)}"#),
+    (
+        "ui.launchAtLogin",
+        "Start When You Sign In",
+        "File › Options › General",
+        r#"{"value": true|false} — whether this computer starts MailCraft when its owner signs in, minimized to the system tray. The system's own startup entry is written or removed; the answer is where it now stands"#,
+    ),
     (
         "ui.importPrivateKey",
         "Import Your Certificate or Key",
@@ -3418,6 +3430,9 @@ impl MailApp {
 
     fn ui_command(&mut self, id: &str, p: &Value) -> Option<Result<Value, String>> {
         if let Some(result) = signature_files::command(self, id, p) {
+            return Some(result);
+        }
+        if let Some(result) = launch_at_login::command(self, id, p) {
             return Some(result);
         }
         let s = |k: &str| p.get(k).and_then(Value::as_str);

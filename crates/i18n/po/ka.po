@@ -18669,10 +18669,22 @@ msgid "Start In"
 msgstr "გაშვება აქ"
 
 #. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Start MailCraft when I sign in to this computer"
+msgstr "MailCraft-ის გაშვება ამ კომპიუტერზე შესვლისას"
+
+#. interface
 #: crates/ui-egui/src/opening.rs
 #, fuzzy
 msgid "Start Over and Replace It"
 msgstr "თავიდან დაწყება და ჩანაცვლება"
+
+#. command label
+#: crates/ui-egui/src/lib.rs
+#, fuzzy
+msgid "Start When You Sign In"
+msgstr "შესვლისას გაშვება"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -18703,6 +18715,12 @@ msgstr "თავიდან დაწყება"
 #, fuzzy
 msgid "Start time:"
 msgstr "დაწყების დრო:"
+
+#. interface
+#: crates/ui-egui/src/launch_at_login.rs
+#, fuzzy
+msgid "Starting MailCraft when you sign in isn't available here."
+msgstr "MailCraft-ის შესვლისას გაშვება აქ მიუწვდომელია."
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
